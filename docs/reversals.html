@@ -26,6 +26,18 @@ summary { cursor: pointer; font-weight: 650; }
 .seed-table th, .seed-table td { font-size: 12px; padding: 7px 9px; }
 .note { max-width: 1050px; color: #586579; font-size: 14px; }
 .download { display: inline-block; margin-top: 16px; }
+.analysis-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin: 16px 0; }
+.analysis-controls label { display: grid; gap: 5px; font-size: 13px; font-weight: 600; }
+.analysis-controls select { min-width: 180px; padding: 8px 10px; border: 1px solid color-mix(in srgb, CanvasText 25%, Canvas); border-radius: 8px; color: CanvasText; background: Canvas; font: inherit; }
+.analysis-controls .relative-toggle { display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 12px; border: 1px solid color-mix(in srgb, CanvasText 20%, Canvas); border-radius: 8px; font-weight: 500; }
+.analysis-controls input { accent-color: #5576c8; }
+tr.expanded-values td { text-align: left; white-space: normal; padding: 0; }
+tr.data-row { cursor: pointer; }
+tr.data-row:focus { outline: 2px solid #5576c8; outline-offset: -2px; }
+.comparison-values { padding: 12px; background: color-mix(in srgb, CanvasText 5%, Canvas); }
+.comparison-values table { width: auto; }
+.comparison-values th, .comparison-values td { text-align: right; }
+.comparison-values th:first-child, .comparison-values td:first-child { text-align: left; }
 @media (prefers-color-scheme: dark) {
   .definition { background: #202b42; }
   .note, .status { color: #bdc8d7; }
@@ -35,28 +47,30 @@ summary { cursor: pointer; font-weight: 650; }
 <body><main>
 <nav aria-label="Study pages"><a href="index.html">Benchmark overview</a><a href="qe-qft.html">QFT comparison</a><a href="reversals.html" aria-current="page">Reversal analysis</a><a href="controlled-compilation.html">Controlled compilation</a></nav>
 <h1>Reversal analysis</h1>
-<h2>What changes in the 45 total-gate reversals?</h2>
-<p class="lede">This breakdown matches the chart selection: preset Level 1, IBM New, CX backends, and Qiskit plus QUESO. Each row is one reversed circuit/backend/optimizer point; values are medians of five paired seeds.</p>
+<h2>What changes in the total-gate reversals?</h2>
+<p class="lede">This table shows reversed circuit/backend/optimizer points for IBM New and Qiskit plus QUESO on the CX backends. Use the level filter to compare preset compilation levels. Each row summarizes five paired seeds.</p>
 <details class="definition"><summary>What each column means</summary>
 <dl>
 <dt>Circuit, backend, optimizer</dt><dd>The benchmark circuit, one of Manila/Lima/Jakarta, and the logical optimizer used.</dd>
 <dt>Logical gates saved / Logical 2Q saved</dt><dd>Original logical circuit count minus the optimized candidate count, for all gates and two-qubit gates respectively. These values describe the logical optimizer before hardware compilation.</dd>
-<dt>Compiled gates saved / Compiled 2Q saved</dt><dd>Preset-L1 compiled original count minus compiled optimized-candidate count, for all native gates and two-qubit gates. A negative value means the optimized candidate compiled to more gates—the reversal shown by the chart.</dd>
-<dt>CX, RZ, SX, X, ID saved</dt><dd>Per-native-gate count in the compiled original minus the compiled optimized candidate. These counts show which IBM New basis gates account for the total change.</dd>
-<dt>Depth saved / 2Q depth saved</dt><dd>Compiled original circuit depth minus optimized-candidate depth; 2Q depth counts layers containing two-qubit operations.</dd>
+<dt>Compiled gates saved / Compiled 2Q saved</dt><dd>Compiled original count at the selected preset level minus compiled optimized-candidate count, for all native gates and two-qubit gates. A negative value means the optimized candidate compiled to more gates—the reversal shown by the chart.</dd>
+<dt>Depth saved</dt><dd>Compiled original circuit depth minus optimized-candidate depth.</dd>
 <dt>SWAPs saved</dt><dd>Inserted SWAP count in the compiled original minus the optimized candidate.</dd>
-<dt>Duration saved</dt><dd>Estimated compiled duration of the original minus the optimized candidate, using backend gate durations; displayed in microseconds.</dd>
-<dt>Fidelity gain</dt><dd>Calibration-based estimated fidelity of the optimized candidate minus the original, expressed in percentage points.</dd>
+<dt>Duration change</dt><dd>By default, the relative duration savings: (baseline − optimized) / baseline × 100. Uncheck the relative-changes option to show the absolute difference in microseconds.</dd>
+<dt>Fidelity change</dt><dd>By default, the relative fidelity change: (optimized − baseline) / baseline × 100. Uncheck the relative-changes option to show the absolute difference in percentage points.</dd>
 </dl>
-<p class="note">Every compiled metric is a median across matched seeds 0–4; the expandable rows show the individual paired-seed differences. Positive savings favor the optimized candidate.</p>
+<p class="note">Compiled metrics summarize matched seeds 0–4. Click any row to see the baseline and optimized median values used to calculate it. Positive savings favor the optimized candidate.</p>
 </details>
-<p id="breakdown-status" class="status" role="status">Loading the gate breakdown…</p>
+<div class="analysis-controls" aria-label="Reversal filters">
+<label>Preset compilation level
+<select id="level-filter"><option value="1" selected>Preset L1</option><option value="0">Preset L0</option><option value="2">Preset L2</option><option value="3">Preset L3</option><option value="all">All preset levels</option></select>
+</label>
+<label class="relative-toggle"><input id="relative-toggle" type="checkbox" checked> Show duration and fidelity as relative changes</label>
+</div>
+<p id="breakdown-status" class="status" role="status">Loading reversal data…</p>
 <div class="scroll"><table><thead id="breakdown-head"></thead><tbody id="breakdown-body"></tbody></table></div>
-<h3>Paired seed details</h3>
-<p class="note">Expand a row to see its per-seed compiled gate, depth, SWAP, duration, and fidelity changes. Gate and duration savings are baseline minus optimized; fidelity gain is optimized minus baseline.</p>
-<div id="breakdown-seeds"></div>
-<p class="note">The chart shows 45 reversals among 110 comparisons across 21 circuits; these 45 rows span 10 circuits. Positive values favor logical optimization, except that a negative compiled total-gate saving is the reversal itself. Fidelity is a calibration-based proxy, reported in percentage points.</p>
-<a class="download" href="reversal-breakdown.json" download>Download the 45-row breakdown and seed calculations</a>
+<p class="note">At preset L1, the original cohort has 45 reversals among 110 comparisons across 21 circuits; those 45 rows span 10 circuits. The downloadable JSON preserves that original L1 breakdown. Fidelity is a calibration-based proxy.</p>
+<a class="download" href="reversal-breakdown.json" download>Download the original L1 breakdown and seed calculations</a>
 <hr>
 <h2>When does logical gate reduction worsen time-to-99%?</h2>
 <p class="lede">This page checks every saved Qiskit / IBM New comparison compiled with preset Level 1 on the three CX backends: Manila, Lima, and Jakarta. A row is a reversal when logical optimization saves gates but increases the paired-seed median time to a 99% chance of at least one successful execution.</p>
@@ -75,96 +89,59 @@ summary { cursor: pointer; font-weight: 650; }
 <a class="download" href="reversal-analysis.json" download>Download the filtered cases and seed calculations</a> · <a href="expanded_trials.csv">Source seed-level benchmark data</a>
 <script>
 (() => {
-  const columns = [
-    ["circuit", "Circuit"], ["backend", "Backend"], ["optimizer", "Optimizer"],
-    ["logical_gates_saved", "Logical gates saved"], ["logical_2Q_saved", "Logical 2Q saved"],
-    ["compiled_gates_saved", "Compiled gates saved"], ["compiled_2Q_saved", "Compiled 2Q saved"],
-    ["cx_saved", "CX saved"], ["rz_saved", "RZ saved"], ["sx_saved", "SX saved"],
-    ["x_saved", "X saved"], ["id_saved", "ID saved"], ["depth_saved", "Depth saved"],
-    ["two_qubit_depth_saved", "2Q depth saved"], ["swaps_saved", "SWAPs saved"],
-    ["duration_saved_ns", "Duration saved (µs)"], ["fidelity_gain_pp", "Fidelity gain (pp)"],
-  ];
-  const numericColumns = columns.slice(3).map(([key]) => key);
-  let sort = { key: "circuit", direction: 1 };
-  const format = (value, key) => {
-    if (key === "duration_saved_ns") value /= 1000;
-    return (value > 0 ? "+" : "") + new Intl.NumberFormat(undefined, { maximumFractionDigits: 3 }).format(value);
+  const numberKeys = ["logical_gates_saved", "logical_2Q_saved", "compiled_gates_saved", "compiled_2Q_saved", "cx_saved", "rz_saved", "sx_saved", "x_saved", "id_saved", "depth_saved", "two_qubit_depth_saved", "swaps_saved"];
+  const labels = {logical_gates_saved:"Logical gates saved", logical_2Q_saved:"Logical 2Q saved", compiled_gates_saved:"Compiled gates saved", compiled_2Q_saved:"Compiled 2Q saved", cx_saved:"CX saved", rz_saved:"RZ saved", sx_saved:"SX saved", x_saved:"X saved", id_saved:"ID saved", depth_saved:"Depth saved", two_qubit_depth_saved:"2Q depth saved", swaps_saved:"SWAPs saved"};
+  const relativeToggle = document.getElementById("relative-toggle");
+  const levelFilter = document.getElementById("level-filter");
+  let groups = [];
+  let sort = {key:"circuit", direction:1};
+  const median = values => { const sorted = values.filter(Number.isFinite).sort((a,b)=>a-b); if (!sorted.length) return NaN; const mid=Math.floor(sorted.length/2); return sorted.length%2 ? sorted[mid] : (sorted[mid-1]+sorted[mid])/2; };
+  const csvRows = text => {
+    const rows=[]; let row=[], field="", quoted=false;
+    for (let i=0;i<text.length;i++) { const c=text[i]; if (quoted) { if (c==='"' && text[i+1]==='"') {field+='"';i++;} else if (c==='"') quoted=false; else field+=c; } else if (c==='"') quoted=true; else if (c===',') {row.push(field);field="";} else if (c==='\n') {row.push(field.replace(/\r$/, ""));rows.push(row);row=[];field="";} else field+=c; }
+    if (field || row.length) {row.push(field.replace(/\r$/, ""));rows.push(row);} const [header,...data]=rows;
+    return data.filter(r=>r.length===header.length).map(r=>Object.fromEntries(header.map((key,i)=>[key,r[i]])));
   };
-  const cell = (tag, value) => {
-    const node = document.createElement(tag);
-    node.textContent = value;
-    return node;
-  };
-  function draw(data) {
-    const status = document.getElementById("breakdown-status");
-    status.textContent = `${data.reversal_count} reversals · ${data.point_count} comparisons · ${data.circuit_count} circuits · Qiskit + QUESO · IBM New · preset L1 · CX backends`;
-    const head = document.getElementById("breakdown-head");
-    const header = document.createElement("tr");
-    for (const [key, label] of columns) {
-      const th = document.createElement("th");
-      const button = cell("button", label + (sort.key === key ? (sort.direction < 0 ? " ↓" : " ↑") : ""));
-      button.type = "button";
-      button.addEventListener("click", () => {
-        sort.direction = sort.key === key ? -sort.direction : (numericColumns.includes(key) ? -1 : 1);
-        sort.key = key;
-        draw(data);
-      });
-      th.append(button);
-      header.append(th);
-    }
-    head.replaceChildren(header);
-    const rows = [...data.rows].sort((a, b) => {
-      const av = a[sort.key], bv = b[sort.key];
-      return sort.direction * (typeof av === "string" ? av.localeCompare(bv) : av - bv);
-    });
-    const body = document.getElementById("breakdown-body");
-    const seedRoot = document.getElementById("breakdown-seeds");
-    body.replaceChildren();
-    seedRoot.replaceChildren();
-    for (const row of rows) {
-      const tr = document.createElement("tr");
-      for (const [key] of columns) {
-        const value = row[key];
-        const td = cell("td", typeof value === "number" ? format(value, key) : value);
-        if (typeof value === "number" && value < 0) td.className = "negative";
-        tr.append(td);
-      }
-      body.append(tr);
-
-      const details = document.createElement("details");
-      details.append(cell("summary", `${row.circuit} / ${row.backend} / ${row.optimizer} · five paired seeds`));
-      const wrap = document.createElement("div");
-      wrap.className = "scroll seed-table";
-      const table = document.createElement("table");
-      const seedColumns = [
-        ["seed", "Seed"], ["compiled_gates_saved", "Compiled gates saved"],
-        ["compiled_2Q_saved", "Compiled 2Q saved"], ["cx_saved", "CX saved"],
-        ["rz_saved", "RZ saved"], ["sx_saved", "SX saved"], ["x_saved", "X saved"],
-        ["id_saved", "ID saved"], ["depth_saved", "Depth saved"],
-        ["two_qubit_depth_saved", "2Q depth saved"], ["swaps_saved", "SWAPs saved"],
-        ["duration_saved_ns", "Duration saved (µs)"], ["fidelity_gain_pp", "Fidelity gain (pp)"],
-      ];
-      const seedHead = document.createElement("tr");
-      for (const [, label] of seedColumns) seedHead.append(cell("th", label));
-      table.append(seedHead);
-      for (const seed of row.seeds) {
-        const line = document.createElement("tr");
-        for (const [key] of seedColumns) {
-          line.append(cell("td", key === "seed" ? seed[key] : format(seed[key], key)));
-        }
-        table.append(line);
-      }
-      wrap.append(table);
-      details.append(wrap);
-      seedRoot.append(details);
+  const fmt = (value, digits=3) => Number.isFinite(value) ? (value>0?"+":"")+new Intl.NumberFormat(undefined,{maximumFractionDigits:digits}).format(value) : "—";
+  function derive(rows) {
+    const eligible=rows.filter(r=>r.optimization_gate_set==="IBM New" && ["Manila","Lima","Jakarta"].includes(r.backend) && ["Qiskit","QUESO"].includes(r.optimizer) && ["0","1","2","3"].includes(r.compilation_level));
+    const buckets=new Map();
+    for (const r of eligible) { const key=[r.circuit,r.backend,r.optimizer,r.compilation_level].join("¦"); if(!buckets.has(key)) buckets.set(key,[]); buckets.get(key).push(r); }
+    return [...buckets.values()].map(seeds=>{
+      const first=seeds[0], pairs=seeds.map(r=>({before:{gates:+r.compiled_before_gates,twoq:+r.compiled_before_2Q,depth:+r.compiled_before_depth,swaps:+r.compiled_before_swaps,duration:+r.compiled_before_duration_ns,fidelity:+r.compiled_before_fidelity},after:{gates:+r.compiled_after_gates,twoq:+r.compiled_after_2Q,depth:+r.compiled_after_depth,swaps:+r.compiled_after_swaps,duration:+r.compiled_after_duration_ns,fidelity:+r.compiled_after_fidelity}, logical:+r.logical_before_gates-+r.logical_after_gates, seed:+r.seed}));
+      const diff=(key, direction="before-after")=>median(pairs.map(p=>direction==="before-after"?p.before[key]-p.after[key]:p.after[key]-p.before[key]));
+      const row={circuit:first.circuit,backend:first.backend,optimizer:first.optimizer,level:+first.compilation_level,seeds:pairs,logical_gates_saved:median(pairs.map(p=>p.logical)),compiled_gates_saved:diff("gates")};
+      for(const [key, field] of [["logical_2Q_saved", "logical_before_2Q"]]) row[key]=median(seeds.map(r=>+r.logical_before_2Q-+r.logical_after_2Q));
+      for(const [name,key] of [["compiled_2Q_saved","twoq"],["depth_saved","depth"],["swaps_saved","swaps"]]) row[name]=diff(key);
+      row.duration_before=median(pairs.map(p=>p.before.duration)); row.duration_after=median(pairs.map(p=>p.after.duration));
+      row.fidelity_before=median(pairs.map(p=>p.before.fidelity)); row.fidelity_after=median(pairs.map(p=>p.after.fidelity));
+      row.duration_saved_ns=median(pairs.map(p=>p.before.duration-p.after.duration)); row.fidelity_gain_pp=100*median(pairs.map(p=>p.after.fidelity-p.before.fidelity));
+      return row;
+    }).filter(r=>r.logical_gates_saved>0 && r.compiled_gates_saved<0);
+  }
+  function rowMetrics(row) {
+    const relative=relativeToggle.checked;
+    return {...row, duration_metric:relative ? (row.duration_before ? 100*(row.duration_before-row.duration_after)/row.duration_before : NaN) : row.duration_saved_ns/1000,
+      fidelity_metric:relative ? (row.fidelity_before ? 100*(row.fidelity_after-row.fidelity_before)/row.fidelity_before : NaN) : row.fidelity_gain_pp};
+  }
+  const columns=[["circuit","Circuit"],["backend","Backend"],["optimizer","Optimizer"],["logical_gates_saved","Logical gates saved"],["logical_2Q_saved","Logical 2Q saved"],["compiled_gates_saved","Compiled gates saved"],...["compiled_2Q_saved","depth_saved","swaps_saved"].map(k=>[k,labels[k]]),["duration_metric", "Duration change"],["fidelity_metric","Fidelity change"]];
+  function draw() {
+    const level=levelFilter.value;
+    const data=groups.filter(r=>level==="all" || r.level===+level).map(rowMetrics);
+    document.getElementById("breakdown-status").textContent=`${data.length} total-gate reversals · ${new Set(data.map(r=>r.circuit)).size} circuits · Qiskit + QUESO · IBM New · CX backends · ${level==="all"?"preset L0–L3":"preset L"+level}`;
+    const head=document.getElementById("breakdown-head"), body=document.getElementById("breakdown-body");
+    const header=document.createElement("tr");
+    for(const [key,label] of columns){const th=document.createElement("th"), button=document.createElement("button");button.type="button";button.textContent=label+(sort.key===key?(sort.direction<0?" ↓":" ↑"):"");button.addEventListener("click",()=>{sort.direction=sort.key===key?-sort.direction:(key==="circuit"||key==="backend"||key==="optimizer"?1:-1);sort.key=key;draw();});th.append(button);header.append(th);}head.replaceChildren(header);body.replaceChildren();
+    data.sort((a,b)=>{const av=a[sort.key],bv=b[sort.key];return sort.direction*(typeof av==="string"?av.localeCompare(bv):av-bv);});
+    for(const row of data){const tr=document.createElement("tr");tr.className="data-row";tr.tabIndex=0;tr.setAttribute("aria-expanded","false");tr.setAttribute("aria-label",`${row.circuit}, ${row.backend}, ${row.optimizer}, expand baseline and optimized values`);
+      for(const [key] of columns){let value=row[key]; if(key==="duration_metric") value=fmt(value)+(relativeToggle.checked?"%":" µs"); else if(key==="fidelity_metric") value=fmt(value)+(relativeToggle.checked?"%":" pp"); else if(typeof value==="number") value=fmt(value);const td=document.createElement("td");td.textContent=String(value);if(typeof row[key]==="number"&&row[key]<0)td.className="negative";tr.append(td);}body.append(tr);
+      const detail=document.createElement("tr");detail.className="expanded-values";detail.hidden=true;const td=document.createElement("td");td.colSpan=columns.length;const panel=document.createElement("div");panel.className="comparison-values";const table=document.createElement("table");const th=document.createElement("tr");["Compilation result","Gates","2Q gates","Depth","SWAPs","Duration (µs)","Fidelity"].forEach(x=>{const c=document.createElement("th");c.textContent=x;th.append(c);});table.append(th);
+      for(const [name,side] of [["Baseline","before"],["Optimized","after"]]){const line=document.createElement("tr");[name,fmt(median(row.seeds.map(s=>s[side].gates))),fmt(median(row.seeds.map(s=>s[side].twoq))),fmt(median(row.seeds.map(s=>s[side].depth))),fmt(median(row.seeds.map(s=>s[side].swaps))),fmt(median(row.seeds.map(s=>s[side].duration))/1000),fmt(100*median(row.seeds.map(s=>s[side].fidelity)),4)+"%"].forEach(x=>{const c=document.createElement("td");c.textContent=x;line.append(c);});table.append(line);}panel.append(table);td.append(panel);detail.append(td);body.append(detail);
+      const toggle=()=>{detail.hidden=!detail.hidden;tr.setAttribute("aria-expanded",String(!detail.hidden));};tr.addEventListener("click",toggle);tr.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle();}});
     }
   }
-  fetch("reversal-breakdown.json").then(response => {
-    if (!response.ok) throw new Error("Unable to load the reversal breakdown");
-    return response.json();
-  }).then(draw).catch(error => {
-    document.getElementById("breakdown-status").textContent = error.message;
-  });
+  Promise.all([fetch("expanded_trials.csv").then(r=>{if(!r.ok)throw Error("Unable to load paired benchmark data");return r.text();})]).then(([csv])=>{groups=derive(csvRows(csv));draw();}).catch(e=>{document.getElementById("breakdown-status").textContent=e.message;});
+  levelFilter.addEventListener("change",draw); relativeToggle.addEventListener("change",draw);
 })();
 </script>
 <script>

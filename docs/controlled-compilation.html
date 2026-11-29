@@ -17,10 +17,10 @@ th:first-child, td:first-child { text-align: left; }
 td small { display: block; }
 .worse { background: rgba(220,45,55,.18); }
 details { margin: 12px 0; }
-/* The lanes align named compiler stages; colored cards distinguish their roles. */
+/* Compact, aligned lanes keep the five compilation paths readable together. */
 .workflow { margin: 26px 0; }
 .workflow-scroll { overflow-x: auto; padding: 4px 2px 12px; }
-.workflow-grid { display: grid; grid-template-columns: 106px 150px 165px 188px 202px 208px 218px 205px 154px; gap: 12px; min-width: 1660px; align-items: stretch; }
+.workflow-grid { display: grid; grid-template-columns: 105px 145px 155px 160px 175px 390px 160px; gap: 8px; min-width: 1338px; align-items: stretch; }
 .stage-heading { align-self: end; padding: 0 5px 4px; color: #536174; font-size: 11px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
 .workflow-name { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; font-weight: 750; }
 .workflow-name small { display: block; color: #617084; font-size: 11px; font-weight: 500; line-height: 1.35; margin-top: 3px; }
@@ -28,6 +28,7 @@ details { margin: 12px 0; }
 .workflow-block:not(.last)::after { content: "›"; position: absolute; z-index: 1; right: -13px; top: 50%; transform: translateY(-54%); color: #708198; font-size: 25px; font-weight: 500; }
 .workflow-empty { position: relative; }
 .workflow-empty::after { content: "›"; position: absolute; z-index: 1; right: -13px; top: 50%; transform: translateY(-54%); color: #708198; font-size: 25px; font-weight: 500; }
+.workflow-empty.last::after { content: none; }
 .workflow-block strong { font-size: 13px; line-height: 1.25; }
 .workflow-block small { font-size: 11px; line-height: 1.38; margin-top: 5px; color: #33465d; }
 .workflow-block.input { background: #f0eaff; border-color: #dacbff; }
@@ -55,42 +56,52 @@ details { margin: 12px 0; }
 <nav aria-label="Study pages"><a href="index.html">Benchmark overview</a><a href="qe-qft.html">QFT comparison</a><a href="reversals.html">Reversal analysis</a><a href="controlled-compilation.html" aria-current="page">Controlled compilation</a></nav>
 <h1>Do reversals survive routing and translation alone?</h1>
 <p>On CX-native backends, we compare Qiskit Level 3 candidates with the originals using controlled compilation and preset Levels 0 and 1. The set includes IBM New reversals and <code>qe_qft_4</code>.</p>
-<p>Controlled runs use calibration-free <code>SabreLayout</code> (20 random layout trials plus Qiskit’s topology layouts, 20 swap trials, four iterations; seeds 0–4), followed by native translation with no cleanup. Preset L0 and L1 use identity placement; that also disables L1’s calibration-aware <code>VF2PostLayout</code>. Calibration values are used only to score outputs.</p>
-<figure class="workflow" aria-label="Comparison of controlled, preset Level 0, and preset Level 1 compilation">
-<figcaption>Each path compiles the original and Qiskit Level 3 candidate on the same connected patch with matched seeds. Controlled compilation searches placement and routing; preset L0 and L1 use identity placement.</figcaption>
+<p>Controlled runs use calibration-free <code>SabreLayout</code> (20 random layout trials plus Qiskit’s topology layouts, 20 swap trials, four iterations; seeds 0–4), followed by native translation with no cleanup. Presets pin identity placement, so no <code>VF2PostLayout</code> remapping occurs. Saved L0/L1 metrics use calibration only for scoring; preset L2/L3 can use target errors during 2Q resynthesis.</p>
+<figure class="workflow" aria-label="Controlled compilation and preset Level 0 through Level 3 workflows">
+<figcaption>Same inputs (original and Qiskit L3), patch, and matched seeds. Presets pin identity placement. Controlled compilation strips calibration; preset L2/L3 can use target errors during 2Q resynthesis. Saved results below cover controlled, L0, and L1.</figcaption>
 <div class="workflow-scroll"><div class="workflow-grid">
-<div></div><div class="stage-heading">Circuit</div><div class="stage-heading">Init</div><div class="stage-heading">Initial layout</div><div class="stage-heading">Routing</div><div class="stage-heading">Native translation</div><div class="stage-heading">Optimization</div><div class="stage-heading">Post-layout refinement</div><div class="stage-heading">Output</div>
+<div></div><div class="stage-heading">Init</div><div class="stage-heading">Layout</div><div class="stage-heading">Routing</div><div class="stage-heading">Translation</div><div class="stage-heading">Optimization</div><div class="stage-heading">Post-layout</div>
 <div class="workflow-name">Controlled<small>Explicit pass list</small></div>
-<div class="workflow-block input"><strong>Input circuit</strong><small>Original or Qiskit L3 candidate</small></div>
-<div class="workflow-block skip"><strong>No init pass</strong><small>The explicit list starts with layout passes</small></div>
-<div class="workflow-block layout"><strong>SABRE placement</strong><small><code>SabreLayout</code> searches the width-matched patch using circuit structure and connectivity</small></div>
-<div class="workflow-block routing"><strong>SABRE routing</strong><small>20 random layouts plus 3–4 topology layouts; 20 swap trials; 4 iterations; matched seed</small></div>
-<div class="workflow-block translation"><strong>Explicit translation</strong><small><code>BasisTranslator → GateDirection → BasisTranslator</code></small></div>
+<div class="workflow-block skip"><strong>None</strong><small>Starts at layout</small></div>
+<div class="workflow-block layout"><strong>SABRE placement</strong><small>Searches patch using circuit + connectivity</small></div>
+<div class="workflow-block routing"><strong>SABRE routing</strong><small>20 random + 3–4 topology layouts; 20 swap trials; 4 iterations</small></div>
+<div class="workflow-block translation"><strong>Explicit</strong><small><code>BasisTranslator → GateDirection → BasisTranslator</code></small></div>
 <div class="workflow-empty" aria-hidden="true"></div>
-<div class="workflow-empty" aria-hidden="true"></div>
-<div class="workflow-block output last"><strong>Native circuit</strong><small>Equivalence and target support checked</small></div>
+<div class="workflow-empty last" aria-hidden="true"></div>
 
 <div class="workflow-name">Preset L0<small>Saved level-0 workflow</small></div>
-<div class="workflow-block input"><strong>Same input</strong><small>Original or Qiskit L3 candidate</small></div>
-<div class="workflow-block skip"><strong>No optimization</strong><small>Any required 3Q+ decomposition is input dependent</small></div>
-<div class="workflow-block layout"><strong>Supplied identity</strong><small><code>initial_layout = 0..n−1</code> on the same patch</small></div>
-<div class="workflow-block routing"><strong>Preset SABRE</strong><small><code>routing_method="sabre"</code>; preset routing settings</small></div>
-<div class="workflow-block translation"><strong>Preset translation</strong><small>Translate routed circuit to target ISA; handle supported directions</small></div>
-<div class="workflow-empty" aria-hidden="true"></div>
-<div class="workflow-block skip"><strong>No calibration-aware pass</strong><small>Target has calibration data, but L0 does not invoke error-based placement selection</small></div>
-<div class="workflow-block output last"><strong>Native circuit</strong><small>Counts and structural costs recorded</small></div>
+<div class="workflow-block skip"><strong>Decompose as needed</strong></div>
+<div class="workflow-block layout"><strong>Identity</strong><small><code>initial_layout = 0..n−1</code></small></div>
+<div class="workflow-block routing"><strong>Preset SABRE</strong></div>
+<div class="workflow-block translation"><strong>Preset translation</strong><small>Target ISA + directions</small></div>
+<div class="workflow-block skip"><strong>No optimization loop</strong><small>Only required decomposition and translation</small></div>
+<div class="workflow-block skip last"><strong>No refinement</strong></div>
 
 <div class="workflow-name">Preset L1<small>Light optimization</small></div>
-<div class="workflow-block input"><strong>Same input</strong><small>Original or Qiskit L3 candidate</small></div>
-<div class="workflow-block init"><strong>Early cancellation</strong><small><code>InverseCancellation</code> can run before layout/routing</small></div>
-<div class="workflow-block layout"><strong>Supplied identity</strong><small>Preset layout stage; same initial placement in this study</small></div>
-<div class="workflow-block routing"><strong>Preset SABRE</strong><small>Routes if needed; uses preset routing settings</small></div>
-<div class="workflow-block translation"><strong>Preset translation</strong><small>Translate routed circuit to target ISA; handle supported directions</small></div>
-<div class="workflow-block optimization"><strong>Light optimization loop</strong><small><code>Optimize1qGatesDecomposition</code> + <code>InverseCancellation</code>, repeated to a fixed point</small></div>
-<div class="workflow-block skip"><strong>Skipped here</strong><small>Pinned <code>initial_layout</code> disables <code>VF2PostLayout</code>; generic L1 can use it with calibration data</small></div>
-<div class="workflow-block output last"><strong>Native circuit</strong><small>Counts, duration, and fidelity proxy</small></div>
+<div class="workflow-block init"><strong>Early cancellation</strong><small><code>InverseCancellation</code>; decompose as needed</small></div>
+<div class="workflow-block layout"><strong>Identity</strong></div>
+<div class="workflow-block routing"><strong>Preset SABRE</strong></div>
+<div class="workflow-block translation"><strong>Preset translation</strong><small>Target ISA + directions</small></div>
+<div class="workflow-block optimization"><strong>Light loop · fixed point</strong><small><code>Optimize1qGatesDecomposition</code> combines adjacent 1Q gates in the target basis; <code>InverseCancellation</code> removes adjacent inverse pairs. Repeat until no change.</small></div>
+<div class="workflow-block skip last"><strong>VF2 skipped</strong><small>Fixed initial layout</small></div>
+
+<div class="workflow-name">Preset L2<small>Higher optimization</small></div>
+<div class="workflow-block init"><strong>Preset init</strong><small>Decompose 3Q+ gates; identity, inverse, and commutation-based cleanup</small></div>
+<div class="workflow-block layout"><strong>Identity</strong></div>
+<div class="workflow-block routing"><strong>Preset SABRE</strong></div>
+<div class="workflow-block translation"><strong>Preset translation</strong><small>Target ISA + directions</small></div>
+<div class="workflow-block optimization"><strong>2Q peephole once; then cleanup to a fixed point</strong><small><code>TwoQubitPeepholeOptimization</code> resynthesizes 2Q blocks using the backend target. It prefers fewer 2Q gates, then higher estimated fidelity, then fewer total gates. A cleanup loop removes identity-equivalent gates, optimizes 1Q gates, and cancels commuting gates.</small></div>
+<div class="workflow-block skip last"><strong>VF2 skipped</strong><small>Fixed initial layout</small></div>
+
+<div class="workflow-name">Preset L3<small>Highest optimization</small></div>
+<div class="workflow-block init"><strong>Preset init</strong><small>Decompose 3Q+ gates; identity, inverse, and commutation-based cleanup</small></div>
+<div class="workflow-block layout"><strong>Identity</strong></div>
+<div class="workflow-block routing"><strong>Preset SABRE</strong></div>
+<div class="workflow-block translation"><strong>Preset translation</strong><small>Target ISA + directions</small></div>
+<div class="workflow-block optimization"><strong>Repeat 2Q resynthesis + cleanup; keep minimum point</strong><small>Repeats target-aware 2Q peephole synthesis alongside identity removal, 1Q optimization, and commutative cancellation. The loop tracks circuit size and depth and stops when they stop improving.</small></div>
+<div class="workflow-block skip last"><strong>VF2 skipped</strong><small>Fixed initial layout</small></div>
 </div></div>
-<p class="workflow-note">Stage order is simplified for readability. L1 has an early inverse-cancellation pass in initialization as well as its post-translation optimization loop. Qiskit can run calibration-aware <code>VF2PostLayout</code> for L1 after optimization when no initial layout is pinned; it is skipped here because the preset L1 runs supply an identity initial layout.</p>
+<p class="workflow-note">Stage order is simplified. L2/L3 pass details follow Qiskit’s <a href="https://quantum.cloud.ibm.com/docs/en/qiskit/set-optimization">preset optimization guide</a> and <a href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/release-notes/2.5">2.5+ peephole change</a>. Every row uses the same original and Qiskit L3 inputs.</p>
 </figure>
 <aside class="comparison-callout"><strong>How close is controlled compilation to preset L0?</strong> The saved data has 165 matched circuit/backend/seed cases (33 circuit/backend pairs × 5 seeds). All four structural metrics—native gate count, 2-qubit gate count, depth, and inserted SWAPs—match in 64/165 cases for both the original and optimized circuits. Across both paths, controlled-minus-L0 gate count has median −3 and ranges from −135 to 0; the median depth difference is −2 (range: −199 to +5). The controlled pipeline uses SABRE’s topology-aware placement and routing search, whereas preset L0 uses the supplied identity layout.</aside>
 <div class="controls">

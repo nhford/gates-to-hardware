@@ -27,6 +27,7 @@ SEEDS = tuple(range(5))
 LAYOUT_TRIALS = 20
 SWAP_TRIALS = 20
 LAYOUT_ITERATIONS = 4
+ROUTING_TRIALS = 20
 
 
 def calibration_free_target(target):

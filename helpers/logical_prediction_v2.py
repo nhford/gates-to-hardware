@@ -9,7 +9,9 @@ from statistics import median
 import pandas as pd
 from qiskit.quantum_info import Operator, average_gate_fidelity
 from qiskit.transpiler import Target
-from qiskit_ibm_runtime.fake_provider import FakeJakartaV2, FakeMarrakesh, FakeSherbrooke
+from qiskit_ibm_runtime.fake_provider import (
+    FakeJakartaV2, FakeMarrakesh, FakeSherbrooke, FakeWashingtonV2,
+)
 
 from .logical_prediction_helpers import (
     BACKENDS, compile_and_measure, flatten_point, load_suite, metrics, native_translation_metrics, optimize_suite,
@@ -21,7 +23,7 @@ from .quartz_nam import RIGETTI_BASIS, quartz_optimizer
 IBM_NEW_BASIS = ("rz", "sx", "x", "cx")
 
 EXPANDED_BACKENDS = {**BACKENDS, "Jakarta": FakeJakartaV2, "Sherbrooke": FakeSherbrooke,
-                     "Marrakesh": FakeMarrakesh}
+                     "Marrakesh": FakeMarrakesh, "Washington": FakeWashingtonV2}
 EXTRA_CIRCUITS = (
     "adder_4", "qaoa_n4_p4", "vqe_4", "vqe_uccsd_n4",
     "heisenberg_step_5_4", "heisenberg_step_20_4", "heisenberg_step_50_4",
@@ -187,7 +189,8 @@ def _time_to_99(metrics):
 
 def run_expanded_benchmark(circuits, backends, routing_seeds, *, suite, voqc_home,
                            output, quartz_ecc=None, quartz_seconds=60, common_only=False, compilation_levels=(0, 1, 2, 3),
-                           quartz_rigetti_ecc=None, rigetti_only=False, include_rigetti=False, ibm_new_only=False):
+                           quartz_rigetti_ecc=None, rigetti_only=False, include_rigetti=False, ibm_new_only=False,
+                           max_width=16):
     """Compile matched seeds and report medians of paired gains for each comparison."""
     compilation_levels = tuple(compilation_levels)
     if not compilation_levels or len(set(compilation_levels)) != len(compilation_levels) or set(compilation_levels) - {0, 1, 2, 3}:
@@ -206,7 +209,7 @@ def run_expanded_benchmark(circuits, backends, routing_seeds, *, suite, voqc_hom
         circuits = [name for name in circuits if name not in missing]
     else:
         missing = []
-    inputs = load_suite(circuits, suite, min_width=4, max_width=16,
+    inputs = load_suite(circuits, suite, min_width=4, max_width=max_width,
                         basis=IBM_NEW_BASIS if ibm_new_only else BASIS)
     if common_only:
         width_limit = min(device.num_qubits for device in devices.values())
@@ -301,6 +304,7 @@ def run_expanded_benchmark(circuits, backends, routing_seeds, *, suite, voqc_hom
     (output / "expanded_summary.json").write_text(json.dumps(summaries, indent=2, allow_nan=False))
     metadata = {"source_sha256": {name: item["sha256"] for name, item in inputs.items()},
                 "backends": list(devices), "compilation_levels": compilation_levels, "routing_seeds": routing_seeds, "common_only": common_only,
+                "equivalence_validation": "Full unitary through 5 qubits; seeded statevector probes (1e-5 norm tolerance) for 6–8 qubits; bounded MPS marginal probes for 9–16 qubits up to 20,000 gates; optimizer/transpiler semantics trusted above 16 qubits or for larger circuits above 8 qubits.",
                 "logical_equivalence_exclusions": exclusions,
                 "missing_input_circuits": missing,
                 "compilation_equivalence_exclusions": compilation_exclusions,

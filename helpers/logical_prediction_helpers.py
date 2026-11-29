@@ -1,10 +1,13 @@
 """Five-qubit logical prediction experiment and notebook chart."""
 
 import hashlib
+import csv
 import json
 import math
+from collections import defaultdict
 from html import escape
 from pathlib import Path
+from statistics import median
 
 import pandas as pd
 from IPython.display import HTML, display
@@ -128,6 +131,9 @@ def optimize_suite(inputs, *, voqc_home, output, quartz_optimize=None, basis=BAS
                 if str(error) not in {
                     "Circuit failed full-unitary equivalence at tolerance 1e-6.",
                     "Circuit failed sampled-state equivalence at tolerance 1e-6.",
+                    "Circuit failed sampled-state equivalence at tolerance 1e-05.",
+                    "Circuit failed sampled marginal-probability equivalence at tolerance 1e-3.",
+                    "Circuit failed sampled marginal-probability equivalence at tolerance 1e-2.",
                 }:
                     raise
                 excluded.append(f"{name} / {optimizer}")
@@ -200,8 +206,8 @@ const axes = {
   x: [["gates","Logical total gates saved"],["2Q","Logical 2Q gates saved"],["depth","Logical depth layers saved"]],
   y: [["gates","Compiled total gates saved"],["2Q","Compiled native 2Q gates saved"],
       ["depth","Compiled depth layers saved"],["duration_ns","Estimated duration saved (ns)"],
-      ["fidelity","Calibration-based fidelity proxy gain (pp)"],
-      ["t99_relative_pct","Relative Time to 99% Change (%)"],["swaps","Inserted SWAPs saved"]]
+      ["fidelity","Fidelity gain (percentage points)"],
+      ["t99","Time to 99% success change"],["swaps","Inserted SWAPs saved"]]
 };
 const optimizerColors = {VOQC:"#3182bd", Qiskit:"#d1762b", Quartz:"#629c48", QUESO:"#9b59b6"};
 const legend = document.getElementById("legend");
@@ -229,6 +235,8 @@ function select(key, label, options) {
 }
 select("x","X axis",axes.x);
 select("y","Y axis",axes.y);
+select("yChange","Y change",[["absolute","Absolute change"],["relative","Relative change (%)"]]);
+selects.yChange.value = "absolute";
 select("scale","Scale",[["signed-log","Signed log"],["linear","Linear"]]);
 const levels = [...new Set(points.map(point => point.compilation_level ?? 1))].filter(level => level !== "routing").sort();
 select("compilationLevel", "Hardware compilation", []);
@@ -248,7 +256,7 @@ if (gateSets.length > 1) {
   selects.gateSet.value = "";
 }
 const backendGroups = [
-  ["CX", ["Manila", "Lima", "Jakarta"]],
+  ["CX", ["Manila", "Lima", "Jakarta", "Washington"]],
   ["ECR", ["Sherbrooke"]],
   ["CZ", ["Marrakesh"]]
 ];
@@ -312,6 +320,23 @@ for (const name of ungrouped) {
   circuitMatches.set("circuit:" + name, new Set([name]));
 }
 select("circuit", "Circuit", circuitOptions);
+const cohortCircuits = new Set([
+  "qft_5", "qe_qft_4", "qft_16", "qaoa_5", "qaoa_n14_p4", "qaoa_n30_p4",
+  "vqe_uccsd_n4", "vqe_uccsd_n8", "qgan_nativegates_ibm_tket_8", "adder_4",
+  "muliply_5", "mod5_4", "qcla_adder_10", "barenco_tof_4", "hlf_5", "hwb6",
+  "rd53_130", "sym9_148", "hwb8_113", "XY_step_100_4", "XY_step_100_8",
+  "heisenberg_step_5_4", "heisenberg_step_20_4", "heisenberg_step_50_4", "TFIM_step_10_4"
+]);
+const cohortBackends = new Set(["Manila", "Lima", "Washington", "Sherbrooke", "Marrakesh"]);
+const cohortOnly = document.createElement("input");
+cohortOnly.type = "checkbox";
+cohortOnly.checked = true;
+cohortOnly.addEventListener("change", draw);
+const cohortLabel = document.createElement("label");
+cohortLabel.style.display = "flex";
+cohortLabel.style.alignItems = "center";
+cohortLabel.append(cohortOnly, "Use 25-circuit cohort and 5 proposed backends");
+controls.append(cohortLabel);
 const optimizerFilter = document.createElement("fieldset");
 optimizerFilter.className = "optimizer-filter";
 const optimizerHeading = document.createElement("legend");
@@ -372,6 +397,42 @@ function t99Gain(point) {
   }
   return relativeT99(point.compiled_before,point.compiled_after);
 }
+function median(values) {
+  const ordered=values.filter(Number.isFinite).sort((a,b)=>a-b);
+  if (!ordered.length) return NaN;
+  const middle=Math.floor(ordered.length/2);
+  return ordered.length%2 ? ordered[middle] : (ordered[middle-1]+ordered[middle])/2;
+}
+function t99AbsoluteChange(point) {
+  if (point.trials?.length) {
+    const changes=point.trials.map(trial=>timeTo99(trial.compiled_after)-timeTo99(trial.compiled_before));
+    if (changes.some(value=>!Number.isFinite(value))) return NaN;
+    return median(changes);
+  }
+  return timeTo99(point.compiled_after)-timeTo99(point.compiled_before);
+}
+function yAxisLabel(key) {
+  const relative=selects.yChange.value==="relative";
+  if (key==="t99") return relative ? "Relative Time to 99% Change (%)" : "Time to 99% Change (ns)";
+  if (key==="fidelity") return relative ? "Relative fidelity change (%)" : "Fidelity gain (percentage points)";
+  const base=selects.y.selectedOptions[0].text;
+  return relative ? "Relative change in "+base.replace(/^Compiled /,"compiled ").replace(/ saved$/, "")+" (%)" : base;
+}
+function yChange(point,key) {
+  const before=point.compiled_before?.[key], after=point.compiled_after?.[key];
+  const relative=selects.yChange.value==="relative";
+  if (key==="t99") return relative ? (point.relative_gains?.t99 ?? t99Gain(point)) :
+    (point.absolute_gains?.t99 ?? t99AbsoluteChange(point));
+  if (relative && Number.isFinite(point.relative_gains?.[key])) return point.relative_gains[key];
+  let absolute;
+  if (Number.isFinite(point.gains?.[key])) absolute=point.gains[key];
+  else if (!Number.isFinite(before) || !Number.isFinite(after)) return NaN;
+  else absolute=key==="fidelity" ? 100*(after-before) : before-after;
+  if (!relative) return absolute;
+  if (key==="fidelity") return Number.isFinite(before) && before!==0 && Number.isFinite(after)
+    ? 100*(after-before)/before : NaN;
+  return Number.isFinite(before) && before!==0 ? 100*absolute/before : NaN;
+}
 function spearman(data) {
   const xs=ranks(data.map(d=>d.x)), ys=ranks(data.map(d=>d.y));
   const center=(data.length-1)/2;
@@ -390,9 +451,9 @@ const format = value => Number(value.toPrecision(4)).toLocaleString("en-US");
 function draw() {
   const routingOnly = selects.compilationLevel.value === "routing";
   for (const option of selects.y.options) {
-    option.disabled = routingOnly && ["duration_ns", "fidelity", "t99_relative_pct"].includes(option.value);
+    option.disabled = routingOnly && ["duration_ns", "fidelity", "t99"].includes(option.value);
   }
-  if (routingOnly && ["duration_ns", "fidelity", "t99_relative_pct"].includes(selects.y.value)) selects.y.value = "gates";
+  if (routingOnly && ["duration_ns", "fidelity", "t99"].includes(selects.y.value)) selects.y.value = "gates";
 
   const xKey=selects.x.value, yKey=selects.y.value;
   const matchingCircuits = circuitMatches.get(selects.circuit.value);
@@ -401,19 +462,18 @@ function draw() {
     (!selects.gateSet || !selects.gateSet.value || (point.optimization_gate_set ?? "Nam RZ") === selects.gateSet.value) &&
     (!selects.compilationLevel || String(point.compilation_level ?? 1) === selects.compilationLevel.value) &&
     (!selects.backend.value || backendMatches.get(selects.backend.value).has(point.backend)) &&
+    (!cohortOnly.checked || (cohortCircuits.has(point.circuit) && cohortBackends.has(point.backend))) &&
     (!matchingCircuits || matchingCircuits.has(point.circuit)));
   const data=selected.map(point=>{
     const before = nativeCounts.checked ? point.native_before : point.logical_before;
     const after = nativeCounts.checked ? point.native_after : point.logical_after;
     const xb = before?.[xKey], xa = after?.[xKey];
     const yb=point.compiled_before[yKey], ya=point.compiled_after[yKey];
-    return {...point, xb, xa, yb, ya, x:xb-xa,
-      y:yKey==="t99_relative_pct" ? t99Gain(point) : point.gains ? (point.gains[yKey] ?? NaN) :
-        ya===null || yb===null ? NaN : yKey==="fidelity" ? 100*(ya-yb) : yb-ya};
+    return {...point, xb, xa, yb, ya, x:xb-xa, y:yChange(point,yKey)};
   }).filter(point=>Number.isFinite(point.x) && Number.isFinite(point.y));
   plot.replaceChildren();
   detail.textContent="Hover over or focus a point to inspect its baseline and optimized values.";
-  const reversalPoints = data.filter(point => yKey==="t99_relative_pct"
+  const reversalPoints = data.filter(point => yKey==="t99"
       ? point.x * point.y > 0 : point.x * point.y < 0)
     .sort((a, b) => a.circuit.localeCompare(b.circuit, "en", {numeric: true}) ||
                     a.optimizer.localeCompare(b.optimizer, "en") ||
@@ -424,7 +484,7 @@ function draw() {
   reversalSection.hidden = reversals === 0;
   document.getElementById("reversal-heading").textContent = reversals + (reversals === 1 ? " reversal" : " reversals");
   const xLabel = selects.x.selectedOptions[0].text.replace(/^Logical/, nativeCounts.checked ? "Before routing: native" : "Logical");
-  const yLabel = selects.y.selectedOptions[0].text;
+  const yLabel = yAxisLabel(yKey);
   reversalList.replaceChildren(...reversalPoints.map(point => {
     const row = document.createElement("li");
     row.textContent = [point.circuit, point.optimizer, point.optimization_gate_set ?? "Nam RZ", point.backend,
@@ -482,7 +542,7 @@ function draw() {
   }
   line(x(0),24,x(0),352,.6); line(104,y(0),794,y(0),.6);
   element("text",{x:449,y:405,"text-anchor":"middle",fill:"currentColor"},selects.x.selectedOptions[0].text.replace(/^Logical/, nativeCounts.checked ? "Before routing: native" : "Logical") + scaleLabel);
-  element("text",{transform:"translate(20 188) rotate(-90)","text-anchor":"middle",fill:"currentColor"},selects.y.selectedOptions[0].text + scaleLabel);
+  element("text",{transform:"translate(20 188) rotate(-90)","text-anchor":"middle",fill:"currentColor"},yLabel + scaleLabel);
   const groups = Map.groupBy ? Map.groupBy(data,d=>d.x+"|"+d.y) : data.reduce((map,d)=>{
     const key=d.x+"|"+d.y;
     map.set(key,[...(map.get(key)||[]),d]);
@@ -493,11 +553,14 @@ function draw() {
     const message=group.map(p=>p.circuit+" / "+p.optimizer+" / "+(p.optimization_gate_set ?? "Nam RZ")+" / "+p.backend+
       (p.sites ? " · "+p.sites.length+" qubits" : "")+
       (nativeCounts.checked ? " · native before routing " : " · logical ")+format(p.xb)+" → "+format(p.xa)+
-      (p.gains && (yKey!=="t99_relative_pct" || p.spread?.[yKey])
-        ? " · median paired "+(yKey==="t99_relative_pct" ? "increase " : "gain ")+format(p.y)+
-          " · seed range "+p.spread[yKey].map(format).join(" to ") :
-        yKey==="t99_relative_pct" ? " · relative T99 change "+format(p.y)+"% (positive means longer)" :
-        " · compiled "+format(p.yb)+" → "+format(p.ya))).join("\\n");
+      (selects.yChange.value==="relative"
+        ? " · relative change "+format(p.y)+"% of baseline"+
+          (p.relative_spread?.[yKey]?.length===2 ? " · seed range "+p.relative_spread[yKey].map(format).join(" to ") : "")+
+          (yKey==="t99" ? " (positive means longer)" : "") :
+        yKey==="t99" ? " · change in T99 "+format(p.y)+" ns (positive means longer)" :
+        p.gains && p.spread?.[yKey]
+          ? " · median paired gain "+format(p.y)+" · seed range "+p.spread[yKey].map(format).join(" to ") :
+          " · compiled "+format(p.yb)+" → "+format(p.ya))).join("\\n");
     const dot=element("circle",{cx:x(d.x),cy:y(d.y),r:group.length>1?7:5,tabindex:0,
       fill:group.some(p=>p.optimizer!==d.optimizer)?"currentColor":optimizerColors[d.optimizer],
       "fill-opacity":.82,"aria-label":message});
@@ -524,8 +587,90 @@ def show_pilot_chart(points, *, output=None):
         queso = json.loads(queso_path.read_text())
         if queso.get("complete"):
             points = [point for point in points if point.get("optimizer") != "QUESO"]
-            points += [{key: value for key, value in point.items() if key != "trials"}
-                       for point in queso["points"]]
+            points += queso["points"]
+    relative_samples = defaultdict(lambda: defaultdict(list))
+    absolute_t99_samples = defaultdict(list)
+    relative_t99_samples = defaultdict(list)
+    trial_path = Path(__file__).resolve().parents[1] / "docs/expanded_trials.csv"
+    def time_to_99(metrics):
+        duration, fidelity = metrics.get("duration_ns"), metrics.get("fidelity")
+        if duration is None or fidelity is None or duration <= 0 or not 0 < fidelity <= 1:
+            return None
+        attempts = 1 if fidelity == 1 else math.ceil(math.log(0.01) / math.log1p(-fidelity))
+        return duration * attempts
+
+    if trial_path.exists():
+        with trial_path.open(newline="") as handle:
+            for row in csv.DictReader(handle):
+                key = (row["circuit"], row["backend"], row.get("optimization_gate_set") or "Nam RZ",
+                       row["optimizer"], str(row.get("compilation_level") or 1))
+                for metric in ("gates", "2Q", "depth", "duration_ns", "fidelity", "swaps"):
+                    try:
+                        before = float(row[f"compiled_before_{metric}"])
+                        after = float(row[f"compiled_after_{metric}"])
+                    except (KeyError, TypeError, ValueError):
+                        continue
+                    if not math.isfinite(before) or not math.isfinite(after) or before == 0:
+                        continue
+                    change = 100 * ((after - before) if metric == "fidelity" else (before - after)) / before
+                    relative_samples[key][metric].append(change)
+                try:
+                    duration_before = float(row["compiled_before_duration_ns"])
+                    duration_after = float(row["compiled_after_duration_ns"])
+                    fidelity_before = float(row["compiled_before_fidelity"])
+                    fidelity_after = float(row["compiled_after_fidelity"])
+                    if duration_before > 0 and duration_after > 0 and 0 < fidelity_before <= 1 and 0 < fidelity_after <= 1:
+                        def t99(duration, fidelity):
+                            attempts = 1 if fidelity == 1 else math.ceil(math.log(0.01) / math.log1p(-fidelity))
+                            return duration * attempts
+                        before_t99 = t99(duration_before, fidelity_before)
+                        after_t99 = t99(duration_after, fidelity_after)
+                        absolute_t99_samples[key].append(after_t99 - before_t99)
+                        relative_t99_samples[key].append(100 * (after_t99 - before_t99) / before_t99)
+                except (KeyError, TypeError, ValueError):
+                    pass
+    for point in points:
+        key = (point["circuit"], point["backend"], point.get("optimization_gate_set", "Nam RZ"),
+               point["optimizer"], str(point.get("compilation_level", 1)))
+        samples = relative_samples.get(key, {})
+        relative = {metric: median(values) for metric, values in samples.items() if values}
+        relative_spread = {metric: [min(values), max(values)] for metric, values in samples.items() if values}
+        if point.get("trials"):
+            for metric in ("gates", "2Q", "depth", "duration_ns", "fidelity", "swaps"):
+                values = []
+                for trial in point["trials"]:
+                    before = trial["compiled_before"].get(metric)
+                    after = trial["compiled_after"].get(metric)
+                    if before is None or after is None or not math.isfinite(before) or not math.isfinite(after) or before == 0:
+                        continue
+                    values.append(100 * ((after - before) if metric == "fidelity" else (before - after)) / before)
+                if values:
+                    relative[metric] = median(values)
+                    relative_spread[metric] = [min(values), max(values)]
+            t99_changes = []
+            for trial in point["trials"]:
+                before = trial["compiled_before"]
+                after = trial["compiled_after"]
+                before_t99 = time_to_99(before)
+                after_t99 = time_to_99(after)
+                if before_t99 is not None and after_t99 is not None and before_t99 > 0:
+                    t99_changes.append((after_t99 - before_t99, 100 * (after_t99 - before_t99) / before_t99))
+            if t99_changes:
+                absolute_t99_samples[key] = [value[0] for value in t99_changes]
+                relative_t99_samples[key] = [value[1] for value in t99_changes]
+        if key in absolute_t99_samples:
+            point["absolute_gains"] = {**point.get("absolute_gains", {}), "t99": median(absolute_t99_samples[key])}
+        if key in relative_t99_samples:
+            relative["t99"] = median(relative_t99_samples[key])
+            relative_spread["t99"] = [min(relative_t99_samples[key]), max(relative_t99_samples[key])]
+        if point.get("gains", {}).get("t99_relative_pct") is not None:
+            if key not in relative_t99_samples:
+                relative["t99"] = point["gains"]["t99_relative_pct"]
+                relative_spread["t99"] = point.get("spread", {}).get("t99_relative_pct", [])
+        point["relative_gains"] = relative
+        point["relative_spread"] = relative_spread
+        if point.get("optimizer") == "QUESO":
+            point.pop("trials", None)
     payload = json.dumps(points, allow_nan=False).replace("<", "\\u003c")
     chart = CHART.replace("__POINTS__", payload)
     if output is not None:

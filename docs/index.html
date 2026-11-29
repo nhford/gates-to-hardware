@@ -17,8 +17,20 @@ code { background: color-mix(in srgb, CanvasText 7%, Canvas); padding: 2px 5px; 
 .gate-tables h3 { margin: 0 0 6px; font-size: 1rem; }
 table { border-collapse: collapse; }
 th, td { padding: 6px 12px; border-bottom: 1px solid var(--line); text-align: left; }
+.backend-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.backend-card { margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 10px; }
+.backend-card figcaption { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; margin-bottom: 8px; }
+.backend-card img { display: block; width: 100%; height: 210px; object-fit: contain; border-radius: 6px; background: #f8fafc; }
+.backend-card a { font-size: .9rem; }
+.backend-note { font-size: .92rem; color: color-mix(in srgb, CanvasText 78%, Canvas); }
+.translation-grid { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.4fr); gap: 16px; }
+.translation-card { margin: 0; padding: 14px; border: 1px solid var(--line); border-radius: 10px; min-width: 0; }
+.translation-card figcaption { font-weight: 650; margin-bottom: 8px; }
+.translation-card svg { width: 100%; height: auto; display: block; background: #f8fafc; border-radius: 6px; }
+.translation-note { font-size: .92rem; color: color-mix(in srgb, CanvasText 78%, Canvas); }
 iframe { width: 100%; height: 660px; border: 1px solid var(--line); box-sizing: border-box; }
-@media (max-width: 480px) { main { padding-top: 20px; } iframe { height: 600px; } }
+@media (max-width: 700px) { .translation-grid { grid-template-columns: 1fr; } }
+@media (max-width: 620px) { main { padding-top: 20px; } iframe { height: 600px; } .backend-grid { grid-template-columns: 1fr; } .backend-card img { height: 190px; } }
 </style>
 </head>
 <body><main>
@@ -28,7 +40,7 @@ iframe { width: 100%; height: 660px; border: 1px solid var(--line); box-sizing: 
 <p><a href="logical_prediction.ipynb" download>Download the notebook</a> · <a href="expanded_trials.csv" download>Download seed-level results</a> · <a href="expanded_policy.json">Run policy</a></p>
 
 <h2>Superconducting benchmark</h2>
-<p>The original preset dataset contains 1,296 Nam RZ comparisons across Manila, Lima, Jakarta, Sherbrooke, and Marrakesh, summarized from 6,480 paired seed runs across four compilation levels. Use <strong>Optimization gate set</strong> to switch between Nam RZ and IBM New. IBM New uses <code>rz</code>, <code>sx</code>, <code>x</code>, and <code>cx</code> for Qiskit’s logical pass. Both paths start from the matching checked-in IBM New QASM file, so the logical counts are both in IBM New. The original IBM New preset dataset contains 456 verified comparisons. All circuits in the filter have matching IBM New source files in <code>benchmarks/ibmnew</code>. Enable backend gate counting to compare both in the same native basis before routing. Use the backend filter to compare targets. Marrakesh includes circuits up to 16 qubits. The chart defaults to Routing Only, All gate sets, and All backends. Switch to Levels 1–3 to see how much the logical pass saves with increasingly aggressive Qiskit optimization. Both the original and optimized circuits use the selected level. Positive savings favor the optimized circuit; on the T99 axis, positive percentages mean longer estimated time. T99 is available where calibrated fidelity and duration are both present. Hover or focus a mark for details.</p>
+<p>The original preset dataset contains 1,296 Nam RZ comparisons across Manila, Lima, Jakarta, Sherbrooke, and Marrakesh, summarized from 6,480 paired seed runs across four compilation levels. Use <strong>Optimization gate set</strong> to switch between Nam RZ and IBM New. IBM New uses <code>rz</code>, <code>sx</code>, <code>x</code>, and <code>cx</code> for Qiskit’s logical pass. Both paths start from the matching checked-in IBM New QASM file, so the logical counts are both in IBM New. The original IBM New preset dataset contains 456 verified comparisons. All circuits in the filter have matching IBM New source files in <code>benchmarks/ibmnew</code>. Enable backend gate counting to compare both in the same native basis before routing. Use the backend filter to compare targets. Marrakesh includes circuits up to 16 qubits. The chart defaults to Routing Only, All gate sets, and All backends. Switch to Levels 1–3 to see how much the logical pass saves with increasingly aggressive Qiskit optimization. Both the original and optimized circuits use the selected level. Use <strong>Y-axis change</strong> to switch between absolute values and relative changes against the compiled baseline; relative gate, depth, SWAP, and duration savings are shown as percentages. Positive savings favor the optimized circuit; fidelity values show candidate-minus-baseline change, and positive T99 changes mean longer estimated time. T99 is available where calibrated fidelity and duration are both present. Hover or focus a mark for details.</p>
 <iframe src="chart.html" title="Interactive scatterplot of logical and compiled savings"></iframe>
 <p><a href="chart.html">Open the chart on its own</a></p>
 
@@ -63,6 +75,84 @@ iframe { width: 100%; height: 660px; border: 1px solid var(--line); box-sizing: 
 </section>
 </div>
 
+<section aria-labelledby="backend-layouts">
+<h2 id="backend-layouts">Physical qubit layouts</h2>
+<p>These diagrams show the coupling maps for every backend in the chart’s backend filter. Each numbered dot is one physical qubit; each line is an available native two-qubit connection. The hardware gate direction is omitted so the diagrams stay readable.</p>
+<div class="backend-grid">
+<figure class="backend-card"><figcaption><strong>Manila</strong><span>5 qubits · 4 links · CX</span></figcaption><a href="backend-topologies/manila.svg"><img src="backend-topologies/manila.svg" alt="Manila: five physical qubits arranged in a line, with four neighboring CX connections"></a></figure>
+<figure class="backend-card"><figcaption><strong>Lima</strong><span>5 qubits · 4 links · CX</span></figcaption><a href="backend-topologies/lima.svg"><img src="backend-topologies/lima.svg" alt="Lima: five physical qubits in a branched arrangement, with four CX connections"></a></figure>
+<figure class="backend-card"><figcaption><strong>Jakarta</strong><span>7 qubits · 6 links · CX</span></figcaption><a href="backend-topologies/jakarta.svg"><img src="backend-topologies/jakarta.svg" alt="Jakarta: seven physical qubits with six CX connections in a branched lattice"></a></figure>
+<figure class="backend-card"><figcaption><strong>Sherbrooke</strong><span>127 qubits · 144 links · ECR</span></figcaption><a href="backend-topologies/sherbrooke.svg"><img src="backend-topologies/sherbrooke.svg" alt="Sherbrooke: schematic layout of 127 physical qubits and 144 ECR couplings"></a></figure>
+<figure class="backend-card"><figcaption><strong>Marrakesh</strong><span>156 qubits · 176 links · CZ</span></figcaption><a href="backend-topologies/marrakesh.svg"><img src="backend-topologies/marrakesh.svg" alt="Marrakesh: schematic layout of 156 physical qubits and 176 CZ couplings"></a></figure>
+</div>
+<p class="backend-note">Positions follow the bundled backend coordinates where available. Lima’s displayed positions are arranged schematically from its saved coupling map. Each benchmark circuit is compiled on a connected patch that matches its width, so a run uses only a subset of the qubits shown here. Click a diagram to open it at full size.</p>
+</section>
+
+<section aria-labelledby="gate-translations">
+<h2 id="gate-translations">How logical gates translate to backend gates</h2>
+<p>The diagrams show common equivalent decompositions. They explain the gate vocabulary; the compiler may merge neighboring one-qubit gates, change direction, or choose another equivalent sequence for the backend target.</p>
+<div class="translation-grid">
+<figure class="translation-card">
+<figcaption>Single-qubit: Nam RZ’s H gate</figcaption>
+<svg viewBox="0 0 840 142" role="img" aria-labelledby="h-title h-desc">
+<title id="h-title">Hadamard translated into the backend single-qubit basis</title>
+<desc id="h-desc">H is equivalent up to global phase to RZ pi over two, SX, then RZ pi over two. X and RZ are already native.</desc>
+<rect width="840" height="142" rx="12" fill="#f8fafc"/>
+<text x="24" y="34" font-family="system-ui,sans-serif" font-size="16" fill="#334155" font-weight="700">Nam RZ</text>
+<line x1="35" y1="88" x2="805" y2="88" stroke="#64748b" stroke-width="3"/>
+<rect x="46" y="63" width="74" height="50" rx="7" fill="#c4b5fd" stroke="#6d28d9" stroke-width="2"/>
+<text x="83" y="94" text-anchor="middle" font-family="system-ui,sans-serif" font-size="19" fill="#312e81" font-weight="700">H</text>
+<text x="154" y="96" text-anchor="middle" font-family="system-ui,sans-serif" font-size="25" fill="#475569">≡</text>
+<text x="505" y="34" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" fill="#334155" font-weight="700">Native 1Q gates</text>
+<rect x="208" y="63" width="150" height="50" rx="7" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="283" y="94" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17" fill="#1e3a8a" font-weight="700">RZ(π/2)</text>
+<rect x="427" y="63" width="112" height="50" rx="7" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="483" y="94" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17" fill="#1e3a8a" font-weight="700">SX</text>
+<rect x="608" y="63" width="150" height="50" rx="7" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="683" y="94" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17" fill="#1e3a8a" font-weight="700">RZ(π/2)</text>
+<text x="420" y="132" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#475569">X and RZ are already native; IBM New also includes SX.</text>
+</svg>
+<p class="translation-note">The sequence equals H up to a global phase, which does not change measurement outcomes.</p>
+</figure>
+
+<figure class="translation-card">
+<figcaption>Two-qubit: logical CX across the backend families</figcaption>
+<svg viewBox="0 0 1000 366" role="img" aria-labelledby="cx-title cx-desc">
+<title id="cx-title">Logical CX translated for CX, CZ, and ECR backends</title>
+<desc id="cx-desc">CX is direct on CX backends. On CZ backends, apply H to the target before and after CZ. On ECR backends, one valid Qiskit convention uses RZ minus pi over two on the control and SX then X on the target before ECR, followed by X on the control.</desc>
+<rect width="1000" height="366" rx="12" fill="#f8fafc"/>
+<g font-family="system-ui,sans-serif" fill="#334155">
+<text x="22" y="43" font-size="16" font-weight="700">CX backends</text>
+<text x="22" y="164" font-size="16" font-weight="700">CZ backend</text>
+<text x="22" y="286" font-size="16" font-weight="700">ECR backend</text>
+<text x="22" y="67" font-size="14">q0 control</text><text x="22" y="113" font-size="14">q1 target</text>
+<text x="22" y="188" font-size="14">q0 control</text><text x="22" y="234" font-size="14">q1 target</text>
+<text x="22" y="309" font-size="14">q0 control</text><text x="22" y="355" font-size="14">q1 target</text>
+</g>
+<g stroke="#64748b" stroke-width="2.5">
+<line x1="130" y1="63" x2="970" y2="63"/><line x1="130" y1="109" x2="970" y2="109"/>
+<line x1="130" y1="184" x2="970" y2="184"/><line x1="130" y1="230" x2="970" y2="230"/>
+<line x1="130" y1="305" x2="970" y2="305"/><line x1="130" y1="351" x2="970" y2="351"/>
+<line x1="555" y1="63" x2="555" y2="109"/><line x1="650" y1="184" x2="650" y2="230"/><line x1="700" y1="305" x2="700" y2="351"/>
+</g>
+<circle cx="555" cy="63" r="8" fill="#1d4ed8"/><rect x="544" y="98" width="22" height="22" rx="2" fill="#1d4ed8"/><text x="555" y="114" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" fill="white" font-weight="700">X</text>
+<rect x="334" y="210" width="48" height="40" rx="6" fill="#ddd6fe" stroke="#6d28d9" stroke-width="2"/><text x="358" y="236" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" fill="#312e81" font-weight="700">H</text>
+<circle cx="650" cy="184" r="8" fill="#1d4ed8"/><circle cx="650" cy="230" r="8" fill="#1d4ed8"/>
+<text x="650" y="168" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" fill="#334155" font-weight="700">CZ</text>
+<rect x="830" y="210" width="48" height="40" rx="6" fill="#ddd6fe" stroke="#6d28d9" stroke-width="2"/><text x="854" y="236" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" fill="#312e81" font-weight="700">H</text>
+<rect x="178" y="285" width="140" height="40" rx="6" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/><text x="248" y="310" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" fill="#1e3a8a" font-weight="700">RZ(−π/2)</text>
+<rect x="177" y="331" width="54" height="40" rx="6" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/><text x="204" y="356" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" fill="#1e3a8a" font-weight="700">SX</text>
+<rect x="235" y="331" width="46" height="40" rx="6" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/><text x="258" y="356" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" fill="#1e3a8a" font-weight="700">X</text>
+<rect x="405" y="285" width="44" height="40" rx="6" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/><text x="427" y="310" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" fill="#1e3a8a" font-weight="700">X</text>
+<rect x="660" y="285" width="80" height="86" rx="8" fill="#fde68a" stroke="#b45309" stroke-width="2"/><text x="700" y="334" text-anchor="middle" font-family="system-ui,sans-serif" font-size="19" fill="#78350f" font-weight="700">ECR</text>
+<text x="810" y="329" font-family="system-ui,sans-serif" font-size="14" fill="#475569">one valid Qiskit decomposition</text>
+</svg>
+<p class="translation-note">Manila/Lima/Jakarta use CX directly. Marrakesh uses H–CZ–H on the target. Sherbrooke uses ECR with local 1Q corrections; shown here is one exact decomposition in the Qiskit convention.</p>
+</figure>
+</div>
+<p class="translation-note">These are logical equivalences, not promises of the exact emitted circuit. The transpiler also handles physical connectivity and gate direction, and can absorb or simplify the surrounding single-qubit gates. See the <a href="https://quantum.cloud.ibm.com/docs/en/api/qiskit/2.5/qiskit.circuit.library.ECRGate">Qiskit ECR definition</a>.</p>
+</section>
+
 <h2>Experimental setup</h2>
 <ol>
 <li><strong>Baseline.</strong> Compile the original QASM circuit in the selected gate set directly for the target.</li>
@@ -93,7 +183,7 @@ iframe { width: 100%; height: 660px; border: 1px solid var(--line); box-sizing: 
 <ul>
 <li><strong>Logical savings.</strong> Original minus optimized gate count, two-qubit gate count, or depth in the common <code>h/x/rz/cx</code> basis.</li>
 <li><strong>Compiled savings.</strong> Baseline minus candidate native gate count, native two-qubit gate count, depth, estimated execution duration, or inserted SWAP count. SWAPs are counted before basis translation.</li>
-<li><strong>Fidelity gain.</strong> Candidate minus baseline in percentage points, using the product of calibrated gate fidelities on the mapped physical qubits. It is a proxy based on historical gate calibrations.</li>
+<li><strong>Fidelity change.</strong> Relative candidate-minus-baseline change as a percentage of baseline fidelity, using the product of calibrated gate fidelities on the mapped physical qubits. It is a proxy based on historical gate calibrations.</li>
 </ul>
 <p>The chart reports Spearman rank correlation for the visible selection. A reversal is a point whose logical and compiled changes have opposite signs. Multiple observations share an input circuit, so the correlation is descriptive.</p>
 

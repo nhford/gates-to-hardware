@@ -42,10 +42,12 @@ def candidate_for(point, source):
                 if metrics(candidate) == point["logical_after"]:
                     candidates.append(candidate)
         else:
-            quartz_cache = ROOT / "outputs/logical_prediction/quartz_cache"
             ecc = ROOT / "outputs/logical_prediction/dependencies/quartz/eccset/Nam_5_3_complete_ECC_set.json"
-            _, current_driver = _build_driver(ecc, quartz_cache)
-            paths = list(quartz_cache.glob(f"{name}-*.json"))
+            quartz_root = ROOT / "outputs/logical_prediction/quartz_cache"
+            quartz_root.mkdir(exist_ok=True)
+            _, current_driver = _build_driver(ecc, quartz_root)
+            quartz_caches = list((ROOT / "outputs/logical_prediction").glob("**/quartz_cache"))
+            paths = [path for cache in quartz_caches for path in cache.glob(f"{name}-*.json")]
             paths.sort(key=lambda path: json.loads(path.read_text())["policy"]["driver_sha256"] == current_driver)
             for path in paths:
                 entry = json.loads(path.read_text())
