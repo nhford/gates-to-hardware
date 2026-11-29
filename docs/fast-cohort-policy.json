@@ -1,0 +1,111 @@
+{
+  "status": "completed",
+  "circuits": [
+    "tof_3",
+    "barenco_tof_3",
+    "mod5_4",
+    "adder_4",
+    "muliply_5",
+    "qft_5",
+    "qe_qft_4",
+    "qe_qft_5",
+    "qaoa_5",
+    "qaoa_n4_p4",
+    "XY_step_100_4",
+    "TFIM_step_10_4",
+    "TFIM_step_50_4",
+    "TFIM_step_100_4",
+    "heisenberg_step_5_4",
+    "hlf_5",
+    "vqe_4",
+    "vqe_uccsd_n4",
+    "ghz_3",
+    "ghz_4",
+    "ghz_5",
+    "qft_3",
+    "qft_4",
+    "qaoa_line_3_p1",
+    "qaoa_line_4_p1"
+  ],
+  "completed_circuits": [
+    "tof_3",
+    "barenco_tof_3",
+    "mod5_4",
+    "adder_4",
+    "muliply_5",
+    "qft_5",
+    "qe_qft_4",
+    "qe_qft_5",
+    "qaoa_5",
+    "qaoa_n4_p4",
+    "XY_step_100_4",
+    "TFIM_step_10_4",
+    "TFIM_step_50_4",
+    "TFIM_step_100_4",
+    "heisenberg_step_5_4",
+    "hlf_5",
+    "vqe_4",
+    "vqe_uccsd_n4",
+    "ghz_3",
+    "ghz_4",
+    "ghz_5",
+    "qft_3",
+    "qft_4",
+    "qaoa_line_3_p1",
+    "qaoa_line_4_p1"
+  ],
+  "failed_circuits": [],
+  "backends": [
+    "Manila",
+    "Lima",
+    "Washington",
+    "Sherbrooke",
+    "Marrakesh"
+  ],
+  "optimizers": [
+    "Qiskit",
+    "VOQC",
+    "Quartz",
+    "QUESO"
+  ],
+  "optimization_gate_set": "Nam RZ",
+  "compilation_levels": [
+    1
+  ],
+  "seeds": [
+    0
+  ],
+  "quartz_search_seconds": 5,
+  "queso_search_seconds": 5,
+  "expected_comparisons": 500,
+  "completed_comparisons": 470,
+  "excluded_comparisons": 30,
+  "logical_equivalence_exclusions": [
+    {
+      "circuit": "muliply_5",
+      "optimizer": "VOQC"
+    },
+    {
+      "circuit": "TFIM_step_50_4",
+      "optimizer": "VOQC"
+    },
+    {
+      "circuit": "TFIM_step_100_4",
+      "optimizer": "Qiskit"
+    },
+    {
+      "circuit": "TFIM_step_100_4",
+      "optimizer": "VOQC"
+    },
+    {
+      "circuit": "vqe_4",
+      "optimizer": "Qiskit"
+    },
+    {
+      "circuit": "vqe_4",
+      "optimizer": "VOQC"
+    }
+  ],
+  "compilation_equivalence_exclusions": [],
+  "experiment_note": "Primary 25-circuit cohort sweep: one seed and preset Level 1. The expanded multi-seed benchmark is retained separately as an archive."
+}

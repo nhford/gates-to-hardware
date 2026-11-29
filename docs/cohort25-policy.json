@@ -1,0 +1,91 @@
+{
+  "circuits": [
+    "qft_5",
+    "qe_qft_4",
+    "qft_16",
+    "qaoa_5",
+    "qaoa_n14_p4",
+    "qaoa_n30_p4",
+    "vqe_uccsd_n4",
+    "vqe_uccsd_n8",
+    "qgan_nativegates_ibm_tket_8",
+    "adder_4",
+    "muliply_5",
+    "mod5_4",
+    "qcla_adder_10",
+    "barenco_tof_4",
+    "hlf_5",
+    "hwb6",
+    "rd53_130",
+    "sym9_148",
+    "hwb8_113",
+    "XY_step_100_4",
+    "XY_step_100_8",
+    "heisenberg_step_5_4",
+    "heisenberg_step_20_4",
+    "heisenberg_step_50_4",
+    "TFIM_step_10_4"
+  ],
+  "backends": [
+    "Manila",
+    "Lima",
+    "Washington",
+    "Sherbrooke",
+    "Marrakesh"
+  ],
+  "gate_sets": [
+    "Nam RZ",
+    "IBM New"
+  ],
+  "compilation_levels": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "routing_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "new_run_outputs": [
+    "outputs/logical_prediction/cohort25/Nam_RZ/Manila",
+    "outputs/logical_prediction/cohort25/Nam_RZ/Lima",
+    "outputs/logical_prediction/cohort25/Nam_RZ/Washington",
+    "outputs/logical_prediction/cohort25/IBM_New/Washington",
+    "outputs/logical_prediction/cohort25/Nam_RZ/Sherbrooke",
+    "outputs/logical_prediction/cohort25/IBM_New/Sherbrooke",
+    "outputs/logical_prediction/cohort25/Nam_RZ/Marrakesh",
+    "outputs/logical_prediction/cohort25/IBM_New/Marrakesh"
+  ],
+  "failures": [
+    {
+      "basis": "Nam RZ",
+      "backend": "Washington",
+      "circuit": "sym9_148",
+      "error": "OverflowError('cannot convert float infinity to integer')"
+    },
+    {
+      "basis": "IBM New",
+      "backend": "Washington",
+      "circuit": "sym9_148",
+      "error": "OverflowError('cannot convert float infinity to integer')"
+    },
+    {
+      "stage": "routing-only",
+      "error": "ValueError('Circuit failed sampled-state equivalence at tolerance 1e-05.')"
+    },
+    {
+      "stage": "QUESO",
+      "error": "KeyError(('TFIM_step_100_8', 'Nam RZ', 'Marrakesh'))"
+    }
+  ],
+  "notes": [
+    "Circuits wider than a backend are ineligible for that backend.",
+    "Washington uses the historical FakeWashingtonV2 CX target.",
+    "Nam RZ uses Qiskit, VOQC, and Quartz; IBM New uses Qiskit.",
+    "QUESO is run as a separate comparison for both gate sets."
+  ]
+}

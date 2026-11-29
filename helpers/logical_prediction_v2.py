@@ -190,7 +190,7 @@ def _time_to_99(metrics):
 def run_expanded_benchmark(circuits, backends, routing_seeds, *, suite, voqc_home,
                            output, quartz_ecc=None, quartz_seconds=60, common_only=False, compilation_levels=(0, 1, 2, 3),
                            quartz_rigetti_ecc=None, rigetti_only=False, include_rigetti=False, ibm_new_only=False,
-                           max_width=16):
+                           max_width=16, min_width=4, optimizers=None, queso_optimize=None):
     """Compile matched seeds and report medians of paired gains for each comparison."""
     compilation_levels = tuple(compilation_levels)
     if not compilation_levels or len(set(compilation_levels)) != len(compilation_levels) or set(compilation_levels) - {0, 1, 2, 3}:
@@ -209,7 +209,7 @@ def run_expanded_benchmark(circuits, backends, routing_seeds, *, suite, voqc_hom
         circuits = [name for name in circuits if name not in missing]
     else:
         missing = []
-    inputs = load_suite(circuits, suite, min_width=4, max_width=max_width,
+    inputs = load_suite(circuits, suite, min_width=min_width, max_width=max_width,
                         basis=IBM_NEW_BASIS if ibm_new_only else BASIS)
     if common_only:
         width_limit = min(device.num_qubits for device in devices.values())
@@ -224,7 +224,8 @@ def run_expanded_benchmark(circuits, backends, routing_seeds, *, suite, voqc_hom
                                                basis=IBM_NEW_BASIS, optimizers=("Qiskit",))
     else:
         optimized, exclusions = ({}, []) if rigetti_only else optimize_suite(
-            inputs, voqc_home=voqc_home, output=output, quartz_optimize=quartz_optimize)
+            inputs, voqc_home=voqc_home, output=output, quartz_optimize=quartz_optimize,
+            optimizers=optimizers, queso_optimize=queso_optimize)
     candidates_by_basis = {"IBM New" if ibm_new_only else "Nam RZ": optimized}
     if include_rigetti or rigetti_only or quartz_rigetti_ecc is not None:
         rigetti_optimize = None
