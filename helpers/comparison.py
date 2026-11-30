@@ -71,6 +71,29 @@ def _check_sampled_states(source, candidate, physical):
 
     width = source.num_qubits
     layout = candidate.layout.final_index_layout() if physical else list(range(width))
+    if physical:
+        # Routed probe inputs must be prepared on the physical wires selected
+        # by the initial layout.  The output is then mapped back with the
+        # final layout above.  Preparing on the first ``width`` physical wires
+        # incorrectly assumes an identity initial layout and can reject valid
+        # routed circuits.
+        initial = candidate.layout.initial_layout.get_virtual_bits()
+        input_layout = [initial[qubit] for qubit in source.qubits]
+
+        def prepare_actual(prepared):
+            mapped = QuantumCircuit(candidate.num_qubits)
+            for instruction in prepared.data:
+                logical_wires = [prepared.find_bit(qubit).index
+                                 for qubit in instruction.qubits]
+                mapped.append(
+                    instruction.operation,
+                    [mapped.qubits[input_layout[wire]] for wire in logical_wires],
+                )
+            return mapped.compose(candidate)
+    else:
+        def prepare_actual(prepared):
+            return prepared.compose(candidate)
+
     rng = np.random.default_rng(0)
     if width > 14:
         # Avoid materializing a 2**width statevector for larger suite entries.
@@ -87,7 +110,7 @@ def _check_sampled_states(source, candidate, physical):
                 prepared.rz(rng.uniform(0, 2 * np.pi), wire)
             expected = prepared.compose(source)
             expected.save_probabilities(wires)
-            actual = prepared.compose(candidate)
+            actual = prepare_actual(prepared)
             actual.save_probabilities([layout[wire] for wire in wires])
             probes.extend((expected, actual))
         result = simulator.run(probes).result()
@@ -104,10 +127,11 @@ def _check_sampled_states(source, candidate, physical):
         for wire in range(width):
             prepared.ry(rng.uniform(0, np.pi), wire)
             prepared.rz(rng.uniform(0, 2 * np.pi), wire)
-        for circuit in (source, candidate):
-            probe = prepared.compose(circuit)
-            probe.save_statevector()
-            probes.append(probe)
+        expected = prepared.compose(source)
+        expected.save_statevector()
+        actual = prepare_actual(prepared)
+        actual.save_statevector()
+        probes.extend((expected, actual))
     result = simulator.run(probes).result()
     axes = [width - 1 - layout[wire] for wire in reversed(range(width))]
     phase = None
