@@ -1,4 +1,4 @@
-"""Build and publish the selected 25-circuit, five-backend study.
+"""Build and publish the selected 20-circuit, five-backend study.
 
 Run from the repository root with: python -m helpers.cohort25_benchmark
 """
@@ -15,10 +15,10 @@ from .logical_prediction_v2 import EXPANDED_BACKENDS, run_expanded_benchmark
 
 ROOT = Path(__file__).resolve().parents[1]
 COHORT = (
-    "qft_5", "qe_qft_4", "qft_16", "qaoa_5", "qaoa_n14_p4", "qaoa_n30_p4",
-    "vqe_uccsd_n4", "vqe_uccsd_n8", "qgan_nativegates_ibm_tket_8", "adder_4",
+    "qft_5", "qe_qft_4", "qft_16", "qaoa_5", "qaoa_n14_p4",
+    "vqe_uccsd_n4", "qgan_nativegates_ibm_tket_8", "adder_4",
     "muliply_5", "mod5_4", "qcla_adder_10", "barenco_tof_4", "hlf_5", "hwb6",
-    "rd53_130", "sym9_148", "hwb8_113", "XY_step_100_4", "XY_step_100_8",
+    "XY_step_100_4", "XY_step_100_8",
     "heisenberg_step_5_4", "heisenberg_step_20_4", "heisenberg_step_50_4", "TFIM_step_10_4",
 )
 BACKENDS = ("Manila", "Lima", "Washington", "Sherbrooke", "Marrakesh")
@@ -143,7 +143,7 @@ def run():
         "notes": ["Circuits wider than a backend are ineligible for that backend.",
                   "Washington uses the historical FakeWashingtonV2 CX target.",
                   "IBM New comparisons use Qiskit; Nam RZ uses Qiskit, VOQC, and Quartz.",
-                  "Equivalence checks use sampled validation at larger widths; above 16 qubits, or above 20,000 gates for circuits wider than 8 qubits, optimizer/transpiler semantics are trusted."]
+                  "Equivalence checks use full unitary validation through 5 qubits, seeded statevector probes through 14 qubits, and bounded MPS marginals for 15–16 qubits up to 20,000 gates; above 16 qubits or above 20,000 gates for circuits wider than 8 qubits, optimizer/transpiler semantics are trusted."]
     }, indent=2) + "\n")
     show_pilot_chart(base_points, output=ROOT / "docs/chart.html")
     print(f"Wrote {len(base_points)} base summaries and {len(row_map)} seed rows; failures={len(failures)}", flush=True)
@@ -171,7 +171,8 @@ def run():
         "notes": ["Circuits wider than a backend are ineligible for that backend.",
                   "Washington uses the historical FakeWashingtonV2 CX target.",
                   "Nam RZ uses Qiskit, VOQC, and Quartz; IBM New uses Qiskit.",
-                  "QUESO is run as a separate comparison for both gate sets."]
+                  "QUESO is run as a separate comparison for both gate sets.",
+                  "Equivalence checks use full unitary validation through 5 qubits, seeded statevector probes through 14 qubits, and bounded MPS marginals for 15–16 qubits up to 20,000 gates; above 16 qubits or above 20,000 gates for circuits wider than 8 qubits, optimizer/transpiler semantics are trusted."]
     }, indent=2) + "\n")
     if failures:
         print(f"Some groups failed; see {cohort_path}", flush=True)

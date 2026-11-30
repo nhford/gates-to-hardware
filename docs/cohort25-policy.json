@@ -5,9 +5,7 @@
     "qft_16",
     "qaoa_5",
     "qaoa_n14_p4",
-    "qaoa_n30_p4",
     "vqe_uccsd_n4",
-    "vqe_uccsd_n8",
     "qgan_nativegates_ibm_tket_8",
     "adder_4",
     "muliply_5",
@@ -16,9 +14,6 @@
     "barenco_tof_4",
     "hlf_5",
     "hwb6",
-    "rd53_130",
-    "sym9_148",
-    "hwb8_113",
     "XY_step_100_4",
     "XY_step_100_8",
     "heisenberg_step_5_4",
@@ -85,7 +80,300 @@
   "notes": [
     "Circuits wider than a backend are ineligible for that backend.",
     "Washington uses the historical FakeWashingtonV2 CX target.",
-    "Nam RZ uses Qiskit, VOQC, and Quartz; IBM New uses Qiskit.",
-    "QUESO is run as a separate comparison for both gate sets."
-  ]
+    "Nam RZ uses Qiskit, VOQC, and Quartz; IBM New uses Qiskit, VOQC, and Quartz; QUESO is run separately for both gate sets.",
+    "QUESO is run as a separate comparison for both gate sets.",
+    "Canonical membership is the intersection of IBM New Qiskit, TKET, and QUESO logical outputs.",
+    "qcla_adder_10 uses the successful 30-second QUESO search; the accepted output has 561 gates.",
+    "Equivalence checks use full unitary validation through 5 qubits, seeded statevector probes through 14 qubits, and bounded MPS marginals for 15\u201316 qubits up to 20,000 gates; above 16 qubits or above 20,000 gates for circuits wider than 8 qubits, optimizer/transpiler semantics are trusted."
+  ],
+  "missing_level_completion": {
+    "expected_levels": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "jobs": 3,
+    "failures": [
+      {
+        "circuit": "qaoa_n14_p4",
+        "backend": "Marrakesh",
+        "basis": "IBM New",
+        "levels": [
+          "0",
+          "1",
+          "2"
+        ],
+        "optimizers": [
+          "TKET"
+        ],
+        "error": "ValueError('No verified comparisons fit the selected backends.')"
+      },
+      {
+        "circuit": "qaoa_n14_p4",
+        "backend": "Sherbrooke",
+        "basis": "IBM New",
+        "levels": [
+          "0",
+          "2"
+        ],
+        "optimizers": [
+          "TKET"
+        ],
+        "error": "ValueError('No verified comparisons fit the selected backends.')"
+      },
+      {
+        "circuit": "qaoa_n14_p4",
+        "backend": "Washington",
+        "basis": "IBM New",
+        "levels": [
+          "0",
+          "2"
+        ],
+        "optimizers": [
+          "TKET"
+        ],
+        "error": "ValueError('No verified comparisons fit the selected backends.')"
+      }
+    ],
+    "checkpoint": "outputs/logical_prediction/cohort25_completion/level-checkpoint.json"
+  },
+  "routing_only_completion": {
+    "expected_missing_comparisons": 17,
+    "completed_comparisons": 0,
+    "failures": [
+      {
+        "circuit": "XY_step_100_8",
+        "backend": "Marrakesh",
+        "basis": "IBM New",
+        "optimizer": "TKET",
+        "error": "ValueError('Circuit failed sampled-state equivalence at tolerance 1e-05.')"
+      },
+      {
+        "circuit": "XY_step_100_8",
+        "backend": "Sherbrooke",
+        "basis": "IBM New",
+        "optimizer": "TKET",
+        "error": "ValueError('Circuit failed sampled-state equivalence at tolerance 1e-05.')"
+      },
+      {
+        "circuit": "XY_step_100_8",
+        "backend": "Washington",
+        "basis": "IBM New",
+        "optimizer": "TKET",
+        "error": "ValueError('Circuit failed sampled-state equivalence at tolerance 1e-05.')"
+      },
+      {
+        "circuit": "barenco_tof_4",
+        "backend": "Marrakesh",
+        "basis": "IBM New",
+        "optimizer": "TKET",
+        "error": "ValueError('Circuit failed sampled-state equivalence at tolerance 1e-05.')"
+      },
+      {
+        "circuit": "barenco_tof_4",
+        "backend": "Sherbrooke",
+        "basis": "IBM New",
+        "optimizer": "TKET",
+        "error": "ValueError('Circuit failed sampled-state equivalence at tolerance 1e-05.')"
+      },
+      {
+        "circuit": "barenco_tof_4",
+        "backend": "Washington",
+        "basis": "IBM New",
+        "optimizer": "TKET",
+        "error": "ValueError('Circuit failed sampled-state equivalence at tolerance 1e-05.')"
+      },
+      {
+        "circuit": "hwb6",
+        "backend": "Marrakesh",
+        "basis": "IBM New",
+        "optimizer": "TKET",
+        "error": "ValueError('Circuit failed sampled-state equivalence at tolerance 1e-05.')"
+      },
+      {
+        "circuit": "hwb6",
+        "backend": "Sherbrooke",
+        "basis": "IBM New",
+        "optimizer": "TKET",
+        "error": "ValueError('Circuit failed sampled-state equivalence at tolerance 1e-05.')"
+      },
+      {
+        "circuit": "hwb6",
+        "backend": "Washington",
+        "basis": "IBM New",
+        "optimizer": "TKET",
+        "error": "ValueError('Circuit failed sampled-state equivalence at tolerance 1e-05.')"
+      },
+      {
+        "circuit": "qaoa_n14_p4",
+        "backend": "Sherbrooke",
+        "basis": "IBM New",
+        "optimizer": "TKET",
+        "error": "ValueError('Circuit failed sampled marginal-probability equivalence at tolerance 1e-2.')"
+      },
+      {
+        "circuit": "qaoa_n14_p4",
+        "backend": "Washington",
+        "basis": "IBM New",
+        "optimizer": "TKET",
+        "error": "ValueError('Circuit failed sampled marginal-probability equivalence at tolerance 1e-2.')"
+      },
+      {
+        "circuit": "qft_16",
+        "backend": "Marrakesh",
+        "basis": "IBM New",
+        "optimizer": "TKET",
+        "error": "ValueError('Circuit failed sampled marginal-probability equivalence at tolerance 1e-2.')"
+      },
+      {
+        "circuit": "qft_16",
+        "backend": "Sherbrooke",
+        "basis": "IBM New",
+        "optimizer": "TKET",
+        "error": "ValueError('Circuit failed sampled marginal-probability equivalence at tolerance 1e-2.')"
+      },
+      {
+        "circuit": "qft_16",
+        "backend": "Washington",
+        "basis": "IBM New",
+        "optimizer": "TKET",
+        "error": "ValueError('Circuit failed sampled marginal-probability equivalence at tolerance 1e-2.')"
+      },
+      {
+        "circuit": "qgan_nativegates_ibm_tket_8",
+        "backend": "Marrakesh",
+        "basis": "IBM New",
+        "optimizer": "TKET",
+        "error": "ValueError('Circuit failed sampled-state equivalence at tolerance 1e-05.')"
+      },
+      {
+        "circuit": "qgan_nativegates_ibm_tket_8",
+        "backend": "Sherbrooke",
+        "basis": "IBM New",
+        "optimizer": "TKET",
+        "error": "ValueError('Circuit failed sampled-state equivalence at tolerance 1e-05.')"
+      },
+      {
+        "circuit": "qgan_nativegates_ibm_tket_8",
+        "backend": "Washington",
+        "basis": "IBM New",
+        "optimizer": "TKET",
+        "error": "ValueError('Circuit failed sampled-state equivalence at tolerance 1e-05.')"
+      }
+    ],
+    "results": "docs/cohort25-routing-only.json"
+  },
+  "cohort_chart": "docs/canonical-cohort.html",
+  "seed_level_results": "docs/cohort25-trials.csv",
+  "routing_only_results": "docs/cohort25-routing-only.json",
+  "chart_summary": {
+    "circuits": 25,
+    "backends": [
+      "Lima",
+      "Manila",
+      "Marrakesh",
+      "Sherbrooke",
+      "Washington"
+    ],
+    "gate_sets": [
+      "IBM New",
+      "Nam RZ"
+    ],
+    "compilation_levels": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "routing"
+    ],
+    "optimizer_comparison_points": 2443,
+    "routing_only_completed": 447,
+    "routing_only_expected": 506,
+    "routing_only_failures": 59,
+    "seed_level_rows": 7500,
+    "numeric_level_comparisons": 1996,
+    "numeric_level_expected": 2024,
+    "numeric_level_exclusions": 28,
+    "numeric_level_counts": {
+      "0": 498,
+      "1": 506,
+      "2": 496,
+      "3": 496
+    }
+  },
+  "quartz_ibm_new": {
+    "input": "benchmarks/ibmnew/*.qasm",
+    "internal_rewrite_basis": "Nam RZ (IBM New SX gates lowered to the Quartz-supported Nam RZ basis before Quartz search)",
+    "equivalence": "Quartz candidates are checked against the IBM New source circuit before compilation.",
+    "search_seconds": 5,
+    "verified_level_points": {
+      "0": 86,
+      "1": 88,
+      "2": 86,
+      "3": 86
+    },
+    "verified_routing_only_points": 71,
+    "seed_level_rows": 1730,
+    "routing_only_failures": 17,
+    "exclusions": {
+      "hwb8_113": "Quartz did not return within the practical runtime budget.",
+      "sym9_148": "Quartz did not return within the practical runtime budget.",
+      "vqe_uccsd_n8": "Quartz did not return within the practical runtime budget.",
+      "qaoa_n14_p4": "Some backend baseline compilations failed equivalence validation; only verified level comparisons are retained.",
+      "rd53_130": "Quartz candidate failed logical equivalence validation."
+    }
+  },
+  "voqc_ibm_new": {
+    "input": "benchmarks/ibmnew/*.qasm",
+    "method": "Lower IBM New input to Nam RZ for VOQC optimize_nam/replace_rzq, then translate the candidate to IBM New operations.",
+    "equivalence": "Normalized inputs and returned candidates are checked against the IBM New source circuit.",
+    "verified_level_points": {
+      "0": 79,
+      "1": 81,
+      "2": 79,
+      "3": 79
+    },
+    "verified_routing_only_points": 58,
+    "seed_level_rows": 1590,
+    "routing_only_failures": 23,
+    "exclusion_groups": {
+      "hwb8_113": "VOQC optimization did not complete within the practical runtime budget.",
+      "heisenberg_step_20_4": "VOQC candidate failed logical equivalence validation.",
+      "heisenberg_step_50_4": "VOQC candidate failed logical equivalence validation.",
+      "muliply_5": "VOQC candidate failed logical equivalence validation.",
+      "qaoa_n14_p4": "Some backend baseline compilations failed equivalence validation; verified levels are retained where available."
+    }
+  },
+  "canonical_gate_set": "IBM New",
+  "required_optimizers": [
+    "TKET",
+    "Qiskit",
+    "QUESO"
+  ],
+  "excluded_circuits": {
+    "qaoa_n30_p4": "No accepted QUESO IBM New output in the canonical comparison.",
+    "vqe_uccsd_n8": "No accepted QUESO IBM New output in the canonical comparison.",
+    "rd53_130": "No accepted QUESO IBM New output in the canonical comparison.",
+    "sym9_148": "No accepted QUESO IBM New output in the canonical comparison.",
+    "hwb8_113": "No accepted QUESO IBM New output in the canonical comparison."
+  },
+  "tket_level3_retry": {
+    "circuit": "qaoa_n14_p4",
+    "basis": "IBM New",
+    "optimizer": "TKET",
+    "backends": [
+      "Washington",
+      "Sherbrooke",
+      "Marrakesh"
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "status": "passed seeded statevector equivalence and produced Level 3 summaries"
+  }
 }

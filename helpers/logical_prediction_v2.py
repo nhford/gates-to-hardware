@@ -220,8 +220,26 @@ def run_expanded_benchmark(circuits, backends, routing_seeds, *, suite, voqc_hom
     quartz_optimize = quartz_optimizer(quartz_ecc, quartz_seconds, output.parent / "quartz_cache") if quartz_ecc is not None else None
     output.mkdir(parents=True, exist_ok=True)
     if ibm_new_only:
-        optimized, exclusions = optimize_suite(inputs, voqc_home=voqc_home, output=output,
-                                               basis=IBM_NEW_BASIS, optimizers=("Qiskit",))
+        # Quartz's rule set is expressed in the Nam RZ basis. For IBM New
+        # inputs, first lower SX into that basis for Quartz's internal pass;
+        # keep the original IBM New circuit as the equivalence reference.
+        if quartz_optimize is not None and optimizers and "Quartz" in optimizers:
+            from qiskit import transpile
+            from .comparison import _equivalent
+
+            native_quartz = quartz_optimize
+
+            def quartz_from_ibm_new(name, circuit):
+                normalized = transpile(circuit, basis_gates=BASIS,
+                                       optimization_level=0, approximation_degree=1.0)
+                _equivalent(circuit, normalized)
+                return native_quartz(name, normalized)
+
+            quartz_optimize = quartz_from_ibm_new
+        selected_optimizers = optimizers or ("Qiskit",)
+        optimized, exclusions = optimize_suite(
+            inputs, voqc_home=voqc_home, output=output, quartz_optimize=quartz_optimize,
+            basis=IBM_NEW_BASIS, optimizers=selected_optimizers)
     else:
         optimized, exclusions = ({}, []) if rigetti_only else optimize_suite(
             inputs, voqc_home=voqc_home, output=output, quartz_optimize=quartz_optimize,
@@ -305,7 +323,7 @@ def run_expanded_benchmark(circuits, backends, routing_seeds, *, suite, voqc_hom
     (output / "expanded_summary.json").write_text(json.dumps(summaries, indent=2, allow_nan=False))
     metadata = {"source_sha256": {name: item["sha256"] for name, item in inputs.items()},
                 "backends": list(devices), "compilation_levels": compilation_levels, "routing_seeds": routing_seeds, "common_only": common_only,
-                "equivalence_validation": "Full unitary through 5 qubits; seeded statevector probes (1e-5 norm tolerance) for 6–8 qubits; bounded MPS marginal probes for 9–16 qubits up to 20,000 gates; optimizer/transpiler semantics trusted above 16 qubits or for larger circuits above 8 qubits.",
+                "equivalence_validation": "Full unitary through 5 qubits; seeded statevector probes (1e-5 norm tolerance) through 14 qubits; bounded MPS marginal probes for 15–16 qubits up to 20,000 gates; optimizer/transpiler semantics trusted above 16 qubits or for larger circuits above 8 qubits.",
                 "logical_equivalence_exclusions": exclusions,
                 "missing_input_circuits": missing,
                 "compilation_equivalence_exclusions": compilation_exclusions,

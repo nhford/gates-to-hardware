@@ -96,7 +96,18 @@ def optimize_suite(inputs, *, voqc_home, output, quartz_optimize=None, basis=BAS
         for optimizer in optimizers:
             try:
                 if optimizer == "VOQC":
-                    runs = optimize({name: item}, voqc_home=voqc_home, qiskit_level=3,
+                    voqc_item = item
+                    if set(item["circuit"].count_ops()) - set(BASIS):
+                        # VOQC's optimize_nam pass accepts the Nam RZ basis.
+                        # Lower IBM New inputs to that basis first, then map
+                        # the verified result back to the requested basis.
+                        normalized = transpile(item["circuit"], basis_gates=BASIS,
+                                               optimization_level=0, approximation_degree=1.0)
+                        _equivalent(item["circuit"], normalized)
+                        normalized_qasm = qasm2.dumps(normalized)
+                        voqc_item = {**item, "circuit": normalized,
+                                     "sha256": hashlib.sha256(normalized_qasm.encode()).hexdigest()}
+                    runs = optimize({name: voqc_item}, voqc_home=voqc_home, qiskit_level=3,
                                     output=output, optimizers=("VOQC",))
                     if basis != BASIS:
                         run = runs[name, optimizer]
@@ -122,6 +133,34 @@ def optimize_suite(inputs, *, voqc_home, output, quartz_optimize=None, basis=BAS
                     if queso_optimize is None:
                         raise ValueError("QUESO requires a configured optimizer adapter.")
                     logical = queso_optimize(name, item["circuit"])
+                    _equivalent(item["circuit"], logical)
+                    optimized[name, optimizer] = {"circuit": logical}
+                elif optimizer == "TKET":
+                    from .tket_optimizer import optimize_circuit
+
+                    tket_folder = Path(output) / "optimized" / f"{name}_TKET"
+                    logical_path = tket_folder / "logical.qasm"
+                    policy_path = tket_folder / "metadata.json"
+                    source_digest = hashlib.sha256(qasm2.dumps(item["circuit"]).encode()).hexdigest()
+                    import importlib.metadata
+                    versions = {package: importlib.metadata.version(package)
+                                for package in ("pytket", "pytket-qiskit")}
+                    tket_policy = {"optimizer": "TKET", "source_sha256": source_digest,
+                                   "basis": list(basis),
+                                   "pass": "FullPeepholeOptimise(allow_swaps=False) + AutoRebase",
+                                   "versions": versions}
+                    metadata = json.loads(policy_path.read_text()) if policy_path.is_file() else {}
+                    if logical_path.is_file() and metadata.get("policy") == tket_policy:
+                        logical = qasm2.load(logical_path,
+                                             custom_instructions=qasm2.LEGACY_CUSTOM_INSTRUCTIONS)
+                    else:
+                        tket_folder.mkdir(parents=True, exist_ok=True)
+                        logical = optimize_circuit(item["circuit"], list(basis))
+                        qasm2.dump(logical, logical_path)
+                        policy_path.write_text(json.dumps({"policy": tket_policy,
+                            "versions": versions, "metrics": metrics(logical)}, indent=2) + "\n")
+                    if set(logical.count_ops()) - set(basis):
+                        raise ValueError(f"TKET output is outside the requested basis: {set(logical.count_ops()) - set(basis)}")
                     _equivalent(item["circuit"], logical)
                     optimized[name, optimizer] = {"circuit": logical}
                 else:
@@ -209,7 +248,7 @@ const axes = {
       ["fidelity","Fidelity gain (percentage points)"],
       ["t99","Time to 99% success change"],["swaps","Inserted SWAPs saved"]]
 };
-const optimizerColors = {VOQC:"#3182bd", Qiskit:"#d1762b", Quartz:"#629c48", QUESO:"#9b59b6"};
+const optimizerColors = {VOQC:"#3182bd", Qiskit:"#d1762b", Quartz:"#629c48", QUESO:"#9b59b6", TKET:"#2a9d8f"};
 const legend = document.getElementById("legend");
 const optimizerNames = [...new Set(points.map(point => point.optimizer))];
 for (const name of optimizerNames) {
@@ -238,7 +277,7 @@ select("y","Y axis",axes.y);
 select("yChange","Y change",[["absolute","Absolute change"],["relative","Relative change (%)"]]);
 selects.yChange.value = "absolute";
 select("scale","Scale",[["signed-log","Signed log"],["linear","Linear"]]);
-const levels = [...new Set(points.map(point => point.compilation_level ?? 1))].filter(level => level !== "routing").sort();
+const levels = [...new Set(points.map(point => String(point.compilation_level ?? 1)).filter(level => level !== "routing"))].sort((a, b) => Number(a) - Number(b));
 select("compilationLevel", "Hardware compilation", []);
 const presetGroup = document.createElement("optgroup");
 presetGroup.label = "Preset Pass Manager";
@@ -247,13 +286,12 @@ selects.compilationLevel.append(presetGroup);
 if (points.some(point => point.compilation_level === "routing")) {
   selects.compilationLevel.add(new Option("Routing Only", "routing"));
 }
-selects.compilationLevel.value = points.some(point => point.compilation_level === "routing")
-  ? "routing" : levels.includes(1) ? "1" : String(levels[0]);
+selects.compilationLevel.value = levels.includes("3") ? "3" : String(levels[0]);
 const gateSets = [...new Set(points.map(point => point.optimization_gate_set ?? "Nam RZ"))];
 if (gateSets.length > 1) {
   select("gateSet", "Optimization gate set",
     [["", "All"], ...["Nam RZ", ...gateSets.filter(basis => basis !== "Nam RZ")].map(basis => [basis, basis])]);
-  selects.gateSet.value = "";
+  selects.gateSet.value = gateSets.includes("IBM New") ? "IBM New" : "";
 }
 const backendGroups = [
   ["CX", ["Manila", "Lima", "Jakarta", "Washington"]],
@@ -321,10 +359,10 @@ for (const name of ungrouped) {
 }
 select("circuit", "Circuit", circuitOptions);
 const cohortCircuits = new Set([
-  "qft_5", "qe_qft_4", "qft_16", "qaoa_5", "qaoa_n14_p4", "qaoa_n30_p4",
-  "vqe_uccsd_n4", "vqe_uccsd_n8", "qgan_nativegates_ibm_tket_8", "adder_4",
+  "qft_5", "qe_qft_4", "qft_16", "qaoa_5", "qaoa_n14_p4",
+  "vqe_uccsd_n4", "qgan_nativegates_ibm_tket_8", "adder_4",
   "muliply_5", "mod5_4", "qcla_adder_10", "barenco_tof_4", "hlf_5", "hwb6",
-  "rd53_130", "sym9_148", "hwb8_113", "XY_step_100_4", "XY_step_100_8",
+  "XY_step_100_4", "XY_step_100_8",
   "heisenberg_step_5_4", "heisenberg_step_20_4", "heisenberg_step_50_4", "TFIM_step_10_4"
 ]);
 const cohortBackends = new Set(["Manila", "Lima", "Washington", "Sherbrooke", "Marrakesh"]);
@@ -335,7 +373,7 @@ cohortOnly.addEventListener("change", draw);
 const cohortLabel = document.createElement("label");
 cohortLabel.style.display = "flex";
 cohortLabel.style.alignItems = "center";
-cohortLabel.append(cohortOnly, "Use 25-circuit cohort and 5 proposed backends");
+cohortLabel.append(cohortOnly, "Use 20-circuit cohort and 5 proposed backends");
 controls.append(cohortLabel);
 const optimizerFilter = document.createElement("fieldset");
 optimizerFilter.className = "optimizer-filter";
@@ -514,15 +552,15 @@ function draw() {
   function logAxis(key) {
     const values = data.map(point => point[key]);
     const min = Math.min(0, ...values), max = Math.max(0, ...values);
-    const ticks = [0];
+    const candidates = [0];
     for (let decade = 1; decade <= Math.max(-min, max); decade *= 10) {
       for (const tick of [decade, 3 * decade]) {
-        if (tick <= max) ticks.push(tick);
-        if (-tick >= min) ticks.unshift(-tick);
+        if (tick <= max) candidates.push(tick);
+        if (-tick >= min) candidates.push(-tick);
       }
     }
     const padding = Math.max(0.1, (signedLog(max) - signedLog(min)) * 0.06);
-    return {min: signedLog(min) - padding, max: signedLog(max) + padding, ticks};
+    return {min: signedLog(min) - padding, max: signedLog(max) + padding, ticks:candidates};
   }
   const useLog = selects.scale.value === "signed-log";
   const makeAxis = useLog ? logAxis : integerAxis;
@@ -531,12 +569,20 @@ function draw() {
   const xAxis = makeAxis("x"), yAxis = makeAxis("y");
   const x = value => 104 + 690 * (transform(value) - xAxis.min) / (xAxis.max - xAxis.min);
   const y = value => 352 - 328 * (transform(value) - yAxis.min) / (yAxis.max - yAxis.min);
+  function spacedTicks(axis, position, minSpacing) {
+    const ordered = axis.ticks.slice().sort((a, b) => position(a) - position(b));
+    const kept = [0];
+    for (const tick of ordered) {
+      if (tick !== 0 && kept.every(other => Math.abs(position(tick) - position(other)) >= minSpacing)) kept.push(tick);
+    }
+    return kept.sort((a, b) => position(a) - position(b));
+  }
   function line(x1,y1,x2,y2,opacity) {element("line",{x1,y1,x2,y2,stroke:"currentColor","stroke-opacity":opacity});}
-  for (const tick of xAxis.ticks) {
+  for (const tick of spacedTicks(xAxis, x, 58)) {
     line(x(tick), 24, x(tick), 352, .14);
     element("text", {x:x(tick),y:372,"text-anchor":"middle",fill:"currentColor","font-size":11}, tick.toLocaleString("en-US"));
   }
-  for (const tick of yAxis.ticks) {
+  for (const tick of spacedTicks(yAxis, y, 32)) {
     line(104, y(tick), 794, y(tick), .14);
     element("text", {x:96,y:y(tick)+4,"text-anchor":"end",fill:"currentColor","font-size":11}, tick.toLocaleString("en-US"));
   }

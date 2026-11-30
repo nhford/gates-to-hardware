@@ -1,0 +1,4 @@
+# Optional adapter dependencies for the canonical TKET optimizer sweep.
+# Install alongside requirements.txt in the project's active virtualenv.
+pytket
+pytket-qiskit

@@ -43,7 +43,7 @@ def _build_driver(ecc_path, cache):
             subprocess.run([
                 "c++", "-O2", "-std=c++17", f"-I{checkout / 'src'}", str(DRIVER),
                 str(runtime), f"-Wl,-rpath,{runtime_dir}", "-o", str(temporary),
-            ], check=True)
+            ], check=True, timeout=max(15, seconds * 3))
             temporary.replace(binary)
     return binary, fingerprint
 

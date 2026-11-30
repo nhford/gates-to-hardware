@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 from statistics import median
 
-from qiskit import qasm2
+from qiskit import qasm2, transpile
 from .comparison import BASIS, _equivalent, metrics
 from .controlled_compilation import controlled_compile, SEEDS, ROUTING_TRIALS
 from .logical_prediction_helpers import optimize_suite, native_translation_metrics
@@ -33,12 +33,33 @@ def candidate_for(point, source):
     elif optimizer == "QUESO":
         from .queso import queso_optimize
         candidate, _ = queso_optimize(name, source, basis)
+    elif optimizer == "TKET":
+        candidates = []
+        for path in (ROOT / "outputs/logical_prediction").glob(f"**/optimized/{name}_TKET/logical.qasm"):
+            candidate = qasm2.load(path, custom_instructions=qasm2.LEGACY_CUSTOM_INSTRUCTIONS)
+            if set(candidate.count_ops()) - set(gates) and basis == "IBM New":
+                candidate = transpile(candidate, basis_gates=gates, optimization_level=0,
+                                      approximation_degree=1.0)
+            if metrics(candidate) == point["logical_after"]:
+                candidates.append(candidate)
+        if not candidates:
+            runs, excluded = optimize_suite({name: {"circuit": source}}, voqc_home=None,
+                output=ROOT / "outputs/logical_prediction/tket_routing_cache" / basis.replace(" ", "_"),
+                basis=gates, optimizers=("TKET",))
+            if excluded:
+                raise ValueError(excluded)
+            candidate = runs[name, optimizer]["circuit"]
+        else:
+            candidate = candidates[-1]
     else:
         candidates = []
         if optimizer == "VOQC":
             paths = (ROOT / "outputs/logical_prediction").glob(f"**/optimized/{name}_VOQC/logical.qasm")
             for path in paths:
                 candidate = qasm2.load(path, custom_instructions=qasm2.LEGACY_CUSTOM_INSTRUCTIONS)
+                if basis == "IBM New" and set(candidate.count_ops()) - {"rz", "sx", "x", "cx"}:
+                    candidate = transpile(candidate, basis_gates=["rz", "sx", "x", "cx"],
+                                          optimization_level=0, approximation_degree=1.0)
                 if metrics(candidate) == point["logical_after"]:
                     candidates.append(candidate)
         else:
@@ -51,7 +72,11 @@ def candidate_for(point, source):
             paths.sort(key=lambda path: json.loads(path.read_text())["policy"]["driver_sha256"] == current_driver)
             for path in paths:
                 entry = json.loads(path.read_text())
-                if entry["policy"].get("optimization_gate_set", "Nam RZ") != basis:
+                cached_basis = entry["policy"].get("optimization_gate_set", "Nam RZ")
+                # IBM New Quartz inputs are lowered to Nam RZ before the
+                # Quartz rewrite pass; the metric and equivalence checks below
+                # identify the corresponding IBM New candidate safely.
+                if basis == "Nam RZ" and cached_basis != "Nam RZ":
                     continue
                 candidate = qasm2.loads(entry["optimized"], custom_instructions=qasm2.LEGACY_CUSTOM_INSTRUCTIONS)
                 if metrics(candidate) == point["logical_after"]:

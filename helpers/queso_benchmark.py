@@ -111,7 +111,8 @@ def run():
         source = qasm2.load(ROOT / f"benchmarks/{suite}/{name}.qasm",
                            custom_instructions=qasm2.LEGACY_CUSTOM_INSTRUCTIONS)
         try:
-            candidate, policy = queso_optimize(name, source, basis)
+            search_seconds = 30 if (name, basis) == ("qcla_adder_10", "IBM New") else 5
+            candidate, policy = queso_optimize(name, source, basis, seconds=search_seconds)
         except ValueError as error:
             if "equivalence" not in str(error):
                 raise

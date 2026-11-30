@@ -72,7 +72,7 @@ def _check_sampled_states(source, candidate, physical):
     width = source.num_qubits
     layout = candidate.layout.final_index_layout() if physical else list(range(width))
     rng = np.random.default_rng(0)
-    if width > 8:
+    if width > 14:
         # Avoid materializing a 2**width statevector for larger suite entries.
         # Compare reduced measurement distributions on the same seeded probes.
         wires = sorted(rng.choice(width, size=min(6, width), replace=False).tolist())
@@ -195,7 +195,8 @@ circuit.write(sys.argv[3])
 """
                     command = [sys.executable, '-c', launch, str(home), str(in_path), str(out_path)]
                     with (folder / 'voqc.log').open('w') as log:
-                        result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT)
+                        result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT,
+                                                timeout=120)
                     if result.returncode or not out_path.is_file():
                         raise RuntimeError(f'VOQC failed. See {folder / "voqc.log"}')
                     raw = qasm2.load(out_path, custom_instructions=qasm2.LEGACY_CUSTOM_INSTRUCTIONS)
