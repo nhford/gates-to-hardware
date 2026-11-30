@@ -224983,6 +224983,2071 @@
           }
         }
       ]
+    },
+    {
+      "circuit": "qft_5",
+      "backend": "Washington",
+      "optimizer": "QUESO",
+      "seed": 0,
+      "compilation_level": 3,
+      "optimization_gate_set": "IBM New",
+      "logical_before": {
+        "gates": 208,
+        "2Q": 33,
+        "depth": 102
+      },
+      "logical_after": {
+        "gates": 192,
+        "2Q": 33,
+        "depth": 92
+      },
+      "native_before": {
+        "gates": 208,
+        "2Q": 33,
+        "depth": 102
+      },
+      "native_after": {
+        "gates": 192,
+        "2Q": 33,
+        "depth": 92
+      },
+      "compiled_before": {
+        "gates": 116,
+        "2Q": 46,
+        "depth": 65,
+        "duration_ns": 21738.666666666657,
+        "fidelity": 0.623159369852075,
+        "swaps": 5
+      },
+      "compiled_after": {
+        "gates": 107,
+        "2Q": 34,
+        "depth": 66,
+        "duration_ns": 19171.555555555555,
+        "fidelity": 0.6827816617243103,
+        "swaps": 2
+      },
+      "sites": [
+        0,
+        1,
+        2,
+        14,
+        18
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "gains": {
+        "gates": 9,
+        "2Q": 12,
+        "depth": -1,
+        "duration_ns": 2567.111111111102,
+        "fidelity": 5.962229187223533,
+        "swaps": 3,
+        "t99_relative_pct": -11.808963035655829
+      },
+      "spread": {
+        "gates": [
+          9,
+          9
+        ],
+        "2Q": [
+          12,
+          12
+        ],
+        "depth": [
+          -1,
+          -1
+        ],
+        "duration_ns": [
+          2567.111111111102,
+          2567.111111111102
+        ],
+        "fidelity": [
+          5.962229187223533,
+          5.962229187223533
+        ],
+        "swaps": [
+          3,
+          3
+        ],
+        "t99_relative_pct": [
+          -11.808963035655829,
+          -11.808963035655829
+        ]
+      }
+    },
+    {
+      "circuit": "qe_qft_4",
+      "backend": "Washington",
+      "optimizer": "QUESO",
+      "seed": 0,
+      "compilation_level": 3,
+      "optimization_gate_set": "IBM New",
+      "logical_before": {
+        "gates": 247,
+        "2Q": 27,
+        "depth": 104
+      },
+      "logical_after": {
+        "gates": 220,
+        "2Q": 27,
+        "depth": 103
+      },
+      "native_before": {
+        "gates": 247,
+        "2Q": 27,
+        "depth": 104
+      },
+      "native_after": {
+        "gates": 220,
+        "2Q": 27,
+        "depth": 103
+      },
+      "compiled_before": {
+        "gates": 94,
+        "2Q": 25,
+        "depth": 55,
+        "duration_ns": 12615.111111111117,
+        "fidelity": 0.7692853984532325,
+        "swaps": 5
+      },
+      "compiled_after": {
+        "gates": 94,
+        "2Q": 25,
+        "depth": 55,
+        "duration_ns": 12615.111111111117,
+        "fidelity": 0.7692853984532325,
+        "swaps": 5
+      },
+      "sites": [
+        0,
+        1,
+        2,
+        14,
+        18
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "gains": {
+        "gates": 0,
+        "2Q": 0,
+        "depth": 0,
+        "duration_ns": 0.0,
+        "fidelity": 0.0,
+        "swaps": 0,
+        "t99_relative_pct": 0.0
+      },
+      "spread": {
+        "gates": [
+          0,
+          0
+        ],
+        "2Q": [
+          0,
+          0
+        ],
+        "depth": [
+          0,
+          0
+        ],
+        "duration_ns": [
+          0.0,
+          0.0
+        ],
+        "fidelity": [
+          0.0,
+          0.0
+        ],
+        "swaps": [
+          0,
+          0
+        ],
+        "t99_relative_pct": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "circuit": "qft_16",
+      "backend": "Washington",
+      "optimizer": "QUESO",
+      "seed": 0,
+      "compilation_level": 3,
+      "optimization_gate_set": "IBM New",
+      "logical_before": {
+        "gates": 576,
+        "2Q": 240,
+        "depth": 111
+      },
+      "logical_after": {
+        "gates": 515,
+        "2Q": 210,
+        "depth": 103
+      },
+      "native_before": {
+        "gates": 576,
+        "2Q": 240,
+        "depth": 111
+      },
+      "native_after": {
+        "gates": 515,
+        "2Q": 210,
+        "depth": 103
+      },
+      "compiled_before": {
+        "gates": 0,
+        "2Q": 0,
+        "depth": 0,
+        "duration_ns": 0.0,
+        "fidelity": 1.0,
+        "swaps": 0
+      },
+      "compiled_after": {
+        "gates": 0,
+        "2Q": 0,
+        "depth": 0,
+        "duration_ns": 0.0,
+        "fidelity": 1.0,
+        "swaps": 0
+      },
+      "sites": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        14,
+        15,
+        18,
+        19,
+        20,
+        21,
+        22,
+        33,
+        39
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "gains": {
+        "gates": 0,
+        "2Q": 0,
+        "depth": 0,
+        "duration_ns": 0.0,
+        "fidelity": 0.0,
+        "swaps": 0
+      },
+      "spread": {
+        "gates": [
+          0,
+          0
+        ],
+        "2Q": [
+          0,
+          0
+        ],
+        "depth": [
+          0,
+          0
+        ],
+        "duration_ns": [
+          0.0,
+          0.0
+        ],
+        "fidelity": [
+          0.0,
+          0.0
+        ],
+        "swaps": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "circuit": "qaoa_5",
+      "backend": "Washington",
+      "optimizer": "QUESO",
+      "seed": 0,
+      "compilation_level": 3,
+      "optimization_gate_set": "IBM New",
+      "logical_before": {
+        "gates": 177,
+        "2Q": 42,
+        "depth": 124
+      },
+      "logical_after": {
+        "gates": 173,
+        "2Q": 42,
+        "depth": 123
+      },
+      "native_before": {
+        "gates": 177,
+        "2Q": 42,
+        "depth": 124
+      },
+      "native_after": {
+        "gates": 173,
+        "2Q": 42,
+        "depth": 123
+      },
+      "compiled_before": {
+        "gates": 141,
+        "2Q": 61,
+        "depth": 93,
+        "duration_ns": 29326.22222222222,
+        "fidelity": 0.5204528230561052,
+        "swaps": 9
+      },
+      "compiled_after": {
+        "gates": 140,
+        "2Q": 61,
+        "depth": 92,
+        "duration_ns": 29326.22222222222,
+        "fidelity": 0.5206735380977648,
+        "swaps": 9
+      },
+      "sites": [
+        0,
+        1,
+        2,
+        14,
+        18
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "gains": {
+        "gates": 1,
+        "2Q": 0,
+        "depth": 1,
+        "duration_ns": 0.0,
+        "fidelity": 0.022071504165965816,
+        "swaps": 0,
+        "t99_relative_pct": 0.0
+      },
+      "spread": {
+        "gates": [
+          1,
+          1
+        ],
+        "2Q": [
+          0,
+          0
+        ],
+        "depth": [
+          1,
+          1
+        ],
+        "duration_ns": [
+          0.0,
+          0.0
+        ],
+        "fidelity": [
+          0.021890866993479197,
+          0.022071504165965816
+        ],
+        "swaps": [
+          0,
+          0
+        ],
+        "t99_relative_pct": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "circuit": "qaoa_n14_p4",
+      "backend": "Washington",
+      "optimizer": "QUESO",
+      "seed": 0,
+      "compilation_level": 3,
+      "optimization_gate_set": "IBM New",
+      "logical_before": {
+        "gates": 1022,
+        "2Q": 168,
+        "depth": 127
+      },
+      "logical_after": {
+        "gates": 574,
+        "2Q": 168,
+        "depth": 95
+      },
+      "native_before": {
+        "gates": 1022,
+        "2Q": 168,
+        "depth": 127
+      },
+      "native_after": {
+        "gates": 574,
+        "2Q": 168,
+        "depth": 95
+      },
+      "compiled_before": {
+        "gates": 1049,
+        "2Q": 548,
+        "depth": 353,
+        "duration_ns": 136419.5555555555,
+        "fidelity": 1.3922863079972152e-05,
+        "swaps": 136
+      },
+      "compiled_after": {
+        "gates": 1049,
+        "2Q": 548,
+        "depth": 353,
+        "duration_ns": 136419.5555555555,
+        "fidelity": 1.3922863079972152e-05,
+        "swaps": 136
+      },
+      "sites": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        14,
+        15,
+        18,
+        19,
+        20,
+        21,
+        33
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "gains": {
+        "gates": 0,
+        "2Q": 0,
+        "depth": 0,
+        "duration_ns": 0.0,
+        "fidelity": 0.0,
+        "swaps": 0,
+        "t99_relative_pct": 0.0
+      },
+      "spread": {
+        "gates": [
+          0,
+          0
+        ],
+        "2Q": [
+          0,
+          0
+        ],
+        "depth": [
+          0,
+          0
+        ],
+        "duration_ns": [
+          0.0,
+          0.0
+        ],
+        "fidelity": [
+          0.0,
+          0.0
+        ],
+        "swaps": [
+          0,
+          0
+        ],
+        "t99_relative_pct": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "circuit": "vqe_uccsd_n4",
+      "backend": "Washington",
+      "optimizer": "QUESO",
+      "seed": 0,
+      "compilation_level": 3,
+      "optimization_gate_set": "IBM New",
+      "logical_before": {
+        "gates": 556,
+        "2Q": 88,
+        "depth": 296
+      },
+      "logical_after": {
+        "gates": 419,
+        "2Q": 88,
+        "depth": 231
+      },
+      "native_before": {
+        "gates": 556,
+        "2Q": 88,
+        "depth": 296
+      },
+      "native_after": {
+        "gates": 419,
+        "2Q": 88,
+        "depth": 231
+      },
+      "compiled_before": {
+        "gates": 507,
+        "2Q": 163,
+        "depth": 276,
+        "duration_ns": 72796.44444444445,
+        "fidelity": 0.20095984870083217,
+        "swaps": 46
+      },
+      "compiled_after": {
+        "gates": 486,
+        "2Q": 163,
+        "depth": 269,
+        "duration_ns": 72547.55555555556,
+        "fidelity": 0.2013854184631549,
+        "swaps": 46
+      },
+      "sites": [
+        0,
+        1,
+        2,
+        14
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "gains": {
+        "gates": 21,
+        "2Q": 0,
+        "depth": 7,
+        "duration_ns": 248.8888888888905,
+        "fidelity": 0.042556976232274724,
+        "swaps": 0,
+        "t99_relative_pct": -0.34189704014848604
+      },
+      "spread": {
+        "gates": [
+          21,
+          21
+        ],
+        "2Q": [
+          0,
+          0
+        ],
+        "depth": [
+          7,
+          7
+        ],
+        "duration_ns": [
+          248.8888888888905,
+          248.8888888888905
+        ],
+        "fidelity": [
+          0.042556976232274724,
+          0.042556976232274724
+        ],
+        "swaps": [
+          0,
+          0
+        ],
+        "t99_relative_pct": [
+          -0.34189704014848604,
+          -0.34189704014848604
+        ]
+      }
+    },
+    {
+      "circuit": "qgan_nativegates_ibm_tket_8",
+      "backend": "Washington",
+      "optimizer": "QUESO",
+      "seed": 0,
+      "compilation_level": 3,
+      "optimization_gate_set": "IBM New",
+      "logical_before": {
+        "gates": 700,
+        "2Q": 28,
+        "depth": 152
+      },
+      "logical_after": {
+        "gates": 219,
+        "2Q": 28,
+        "depth": 55
+      },
+      "native_before": {
+        "gates": 700,
+        "2Q": 28,
+        "depth": 152
+      },
+      "native_after": {
+        "gates": 219,
+        "2Q": 28,
+        "depth": 55
+      },
+      "compiled_before": {
+        "gates": 280,
+        "2Q": 82,
+        "depth": 115,
+        "duration_ns": 30606.222222222223,
+        "fidelity": 0.1695335658389754,
+        "swaps": 28
+      },
+      "compiled_after": {
+        "gates": 286,
+        "2Q": 82,
+        "depth": 110,
+        "duration_ns": 30535.111111111106,
+        "fidelity": 0.1702547334839688,
+        "swaps": 28
+      },
+      "sites": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        14,
+        18,
+        19
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "gains": {
+        "gates": -9,
+        "2Q": 0,
+        "depth": -1,
+        "duration_ns": 71.11111111111677,
+        "fidelity": 0.06779208646375823,
+        "swaps": 0,
+        "t99_relative_pct": -0.250501002004028
+      },
+      "spread": {
+        "gates": [
+          -24,
+          -6
+        ],
+        "2Q": [
+          0,
+          0
+        ],
+        "depth": [
+          -4,
+          5
+        ],
+        "duration_ns": [
+          71.11111111111313,
+          106.66666666666788
+        ],
+        "fidelity": [
+          -0.009151162995166273,
+          0.07211676449934146
+        ],
+        "swaps": [
+          0,
+          0
+        ],
+        "t99_relative_pct": [
+          -0.3714710252600448,
+          -0.23234200743497127
+        ]
+      }
+    },
+    {
+      "circuit": "adder_4",
+      "backend": "Washington",
+      "optimizer": "QUESO",
+      "seed": 0,
+      "compilation_level": 3,
+      "optimization_gate_set": "IBM New",
+      "logical_before": {
+        "gates": 159,
+        "2Q": 24,
+        "depth": 97
+      },
+      "logical_after": {
+        "gates": 146,
+        "2Q": 24,
+        "depth": 94
+      },
+      "native_before": {
+        "gates": 159,
+        "2Q": 24,
+        "depth": 97
+      },
+      "native_after": {
+        "gates": 146,
+        "2Q": 24,
+        "depth": 94
+      },
+      "compiled_before": {
+        "gates": 82,
+        "2Q": 30,
+        "depth": 51,
+        "duration_ns": 16255.999999999998,
+        "fidelity": 0.7356524694445687,
+        "swaps": 4
+      },
+      "compiled_after": {
+        "gates": 82,
+        "2Q": 30,
+        "depth": 51,
+        "duration_ns": 16255.999999999998,
+        "fidelity": 0.7356524694445687,
+        "swaps": 4
+      },
+      "sites": [
+        0,
+        1,
+        2,
+        14
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "gains": {
+        "gates": 0,
+        "2Q": 0,
+        "depth": 0,
+        "duration_ns": 0.0,
+        "fidelity": 0.0,
+        "swaps": 0,
+        "t99_relative_pct": 0.0
+      },
+      "spread": {
+        "gates": [
+          0,
+          0
+        ],
+        "2Q": [
+          0,
+          0
+        ],
+        "depth": [
+          0,
+          0
+        ],
+        "duration_ns": [
+          0.0,
+          0.0
+        ],
+        "fidelity": [
+          0.0,
+          0.0
+        ],
+        "swaps": [
+          0,
+          0
+        ],
+        "t99_relative_pct": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "circuit": "muliply_5",
+      "backend": "Washington",
+      "optimizer": "QUESO",
+      "seed": 0,
+      "compilation_level": 3,
+      "optimization_gate_set": "IBM New",
+      "logical_before": {
+        "gates": 165,
+        "2Q": 20,
+        "depth": 88
+      },
+      "logical_after": {
+        "gates": 152,
+        "2Q": 20,
+        "depth": 86
+      },
+      "native_before": {
+        "gates": 165,
+        "2Q": 20,
+        "depth": 88
+      },
+      "native_after": {
+        "gates": 152,
+        "2Q": 20,
+        "depth": 86
+      },
+      "compiled_before": {
+        "gates": 88,
+        "2Q": 26,
+        "depth": 49,
+        "duration_ns": 13582.22222222222,
+        "fidelity": 0.7611360494366027,
+        "swaps": 4
+      },
+      "compiled_after": {
+        "gates": 88,
+        "2Q": 26,
+        "depth": 49,
+        "duration_ns": 13582.22222222222,
+        "fidelity": 0.7611360494366027,
+        "swaps": 4
+      },
+      "sites": [
+        0,
+        1,
+        2,
+        14,
+        18
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "gains": {
+        "gates": 0,
+        "2Q": 0,
+        "depth": 0,
+        "duration_ns": 0.0,
+        "fidelity": 0.0,
+        "swaps": 0,
+        "t99_relative_pct": 0.0
+      },
+      "spread": {
+        "gates": [
+          0,
+          0
+        ],
+        "2Q": [
+          0,
+          0
+        ],
+        "depth": [
+          0,
+          0
+        ],
+        "duration_ns": [
+          0.0,
+          0.0
+        ],
+        "fidelity": [
+          0.0,
+          0.0
+        ],
+        "swaps": [
+          0,
+          0
+        ],
+        "t99_relative_pct": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "circuit": "mod5_4",
+      "backend": "Washington",
+      "optimizer": "QUESO",
+      "seed": 0,
+      "compilation_level": 3,
+      "optimization_gate_set": "IBM New",
+      "logical_before": {
+        "gates": 75,
+        "2Q": 28,
+        "depth": 58
+      },
+      "logical_after": {
+        "gates": 68,
+        "2Q": 27,
+        "depth": 56
+      },
+      "native_before": {
+        "gates": 75,
+        "2Q": 28,
+        "depth": 58
+      },
+      "native_after": {
+        "gates": 68,
+        "2Q": 27,
+        "depth": 56
+      },
+      "compiled_before": {
+        "gates": 148,
+        "2Q": 58,
+        "depth": 108,
+        "duration_ns": 27783.111111111095,
+        "fidelity": 0.5352262256852125,
+        "swaps": 14
+      },
+      "compiled_after": {
+        "gates": 141,
+        "2Q": 54,
+        "depth": 104,
+        "duration_ns": 26033.77777777776,
+        "fidelity": 0.5531557684698417,
+        "swaps": 13
+      },
+      "sites": [
+        0,
+        1,
+        2,
+        14,
+        18
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "gains": {
+        "gates": 15,
+        "2Q": 2,
+        "depth": 8,
+        "duration_ns": 1258.6666666666642,
+        "fidelity": 1.1697439908949336,
+        "swaps": 1,
+        "t99_relative_pct": -4.611776967170387
+      },
+      "spread": {
+        "gates": [
+          7,
+          15
+        ],
+        "2Q": [
+          2,
+          4
+        ],
+        "depth": [
+          4,
+          8
+        ],
+        "duration_ns": [
+          1258.6666666666642,
+          1749.3333333333358
+        ],
+        "fidelity": [
+          1.1697439908949336,
+          1.7929542784629215
+        ],
+        "swaps": [
+          1,
+          1
+        ],
+        "t99_relative_pct": [
+          -19.682620936780143,
+          -4.611776967170387
+        ]
+      }
+    },
+    {
+      "circuit": "barenco_tof_4",
+      "backend": "Washington",
+      "optimizer": "QUESO",
+      "seed": 0,
+      "compilation_level": 3,
+      "optimization_gate_set": "IBM New",
+      "logical_before": {
+        "gates": 134,
+        "2Q": 48,
+        "depth": 103
+      },
+      "logical_after": {
+        "gates": 118,
+        "2Q": 48,
+        "depth": 91
+      },
+      "native_before": {
+        "gates": 134,
+        "2Q": 48,
+        "depth": 103
+      },
+      "native_after": {
+        "gates": 118,
+        "2Q": 48,
+        "depth": 91
+      },
+      "compiled_before": {
+        "gates": 248,
+        "2Q": 102,
+        "depth": 162,
+        "duration_ns": 42588.444444444416,
+        "fidelity": 0.3386738531795712,
+        "swaps": 24
+      },
+      "compiled_after": {
+        "gates": 259,
+        "2Q": 100,
+        "depth": 158,
+        "duration_ns": 41109.3333333333,
+        "fidelity": 0.34612460629339087,
+        "swaps": 24
+      },
+      "sites": [
+        0,
+        1,
+        2,
+        3,
+        14,
+        18,
+        19
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "gains": {
+        "gates": -11,
+        "2Q": 2,
+        "depth": 4,
+        "duration_ns": 1479.1111111111168,
+        "fidelity": 0.7450753113819653,
+        "swaps": 0,
+        "t99_relative_pct": -11.516947737518807
+      },
+      "spread": {
+        "gates": [
+          -11,
+          1
+        ],
+        "2Q": [
+          -2,
+          2
+        ],
+        "depth": [
+          2,
+          4
+        ],
+        "duration_ns": [
+          -1194.6666666666642,
+          1479.1111111111168
+        ],
+        "fidelity": [
+          -0.7853761431553807,
+          0.7450753113819653
+        ],
+        "swaps": [
+          0,
+          0
+        ],
+        "t99_relative_pct": [
+          -11.516947737518807,
+          12.244802177688085
+        ]
+      }
+    },
+    {
+      "circuit": "hlf_5",
+      "backend": "Washington",
+      "optimizer": "QUESO",
+      "seed": 0,
+      "compilation_level": 3,
+      "optimization_gate_set": "IBM New",
+      "logical_before": {
+        "gates": 59,
+        "2Q": 14,
+        "depth": 38
+      },
+      "logical_after": {
+        "gates": 52,
+        "2Q": 14,
+        "depth": 33
+      },
+      "native_before": {
+        "gates": 59,
+        "2Q": 14,
+        "depth": 38
+      },
+      "native_after": {
+        "gates": 52,
+        "2Q": 14,
+        "depth": 33
+      },
+      "compiled_before": {
+        "gates": 39,
+        "2Q": 16,
+        "depth": 29,
+        "duration_ns": 7587.555555555555,
+        "fidelity": 0.8519201040782528,
+        "swaps": 6
+      },
+      "compiled_after": {
+        "gates": 40,
+        "2Q": 16,
+        "depth": 29,
+        "duration_ns": 7587.555555555555,
+        "fidelity": 0.8517871899634885,
+        "swaps": 6
+      },
+      "sites": [
+        0,
+        1,
+        2,
+        14,
+        18
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "gains": {
+        "gates": -1,
+        "2Q": 0,
+        "depth": 0,
+        "duration_ns": 0.0,
+        "fidelity": -0.013291411476434867,
+        "swaps": 0,
+        "t99_relative_pct": 0.0
+      },
+      "spread": {
+        "gates": [
+          -1,
+          -1
+        ],
+        "2Q": [
+          0,
+          0
+        ],
+        "depth": [
+          0,
+          0
+        ],
+        "duration_ns": [
+          0.0,
+          0.0
+        ],
+        "fidelity": [
+          -0.013291411476434867,
+          -0.013291411476434867
+        ],
+        "swaps": [
+          0,
+          0
+        ],
+        "t99_relative_pct": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "circuit": "hwb6",
+      "backend": "Washington",
+      "optimizer": "QUESO",
+      "seed": 0,
+      "compilation_level": 3,
+      "optimization_gate_set": "IBM New",
+      "logical_before": {
+        "gates": 415,
+        "2Q": 116,
+        "depth": 242
+      },
+      "logical_after": {
+        "gates": 299,
+        "2Q": 116,
+        "depth": 197
+      },
+      "native_before": {
+        "gates": 415,
+        "2Q": 116,
+        "depth": 242
+      },
+      "native_after": {
+        "gates": 299,
+        "2Q": 116,
+        "depth": 197
+      },
+      "compiled_before": {
+        "gates": 552,
+        "2Q": 258,
+        "depth": 369,
+        "duration_ns": 118542.22222222228,
+        "fidelity": 0.06306198210924581,
+        "swaps": 59
+      },
+      "compiled_after": {
+        "gates": 534,
+        "2Q": 258,
+        "depth": 364,
+        "duration_ns": 118471.11111111117,
+        "fidelity": 0.06318094844128845,
+        "swaps": 59
+      },
+      "sites": [
+        0,
+        1,
+        2,
+        3,
+        14,
+        18,
+        19
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "gains": {
+        "gates": 18,
+        "2Q": 0,
+        "depth": 5,
+        "duration_ns": 71.1111111111095,
+        "fidelity": 0.011896633204264151,
+        "swaps": 0,
+        "t99_relative_pct": -0.05998800239951023
+      },
+      "spread": {
+        "gates": [
+          18,
+          18
+        ],
+        "2Q": [
+          0,
+          0
+        ],
+        "depth": [
+          5,
+          5
+        ],
+        "duration_ns": [
+          71.1111111111095,
+          71.1111111111095
+        ],
+        "fidelity": [
+          0.011896633204264151,
+          0.011896633204264151
+        ],
+        "swaps": [
+          0,
+          0
+        ],
+        "t99_relative_pct": [
+          -0.05998800239951023,
+          -0.05998800239951023
+        ]
+      }
+    },
+    {
+      "circuit": "XY_step_100_4",
+      "backend": "Washington",
+      "optimizer": "QUESO",
+      "seed": 0,
+      "compilation_level": 3,
+      "optimization_gate_set": "IBM New",
+      "logical_before": {
+        "gates": 168,
+        "2Q": 12,
+        "depth": 68
+      },
+      "logical_after": {
+        "gates": 148,
+        "2Q": 12,
+        "depth": 60
+      },
+      "native_before": {
+        "gates": 168,
+        "2Q": 12,
+        "depth": 68
+      },
+      "native_after": {
+        "gates": 148,
+        "2Q": 12,
+        "depth": 60
+      },
+      "compiled_before": {
+        "gates": 91,
+        "2Q": 24,
+        "depth": 59,
+        "duration_ns": 11562.666666666666,
+        "fidelity": 0.7869176544461581,
+        "swaps": 4
+      },
+      "compiled_after": {
+        "gates": 91,
+        "2Q": 24,
+        "depth": 59,
+        "duration_ns": 11562.666666666666,
+        "fidelity": 0.7869176544461581,
+        "swaps": 4
+      },
+      "sites": [
+        0,
+        1,
+        2,
+        14
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "gains": {
+        "gates": 0,
+        "2Q": 0,
+        "depth": 0,
+        "duration_ns": 0.0,
+        "fidelity": 0.0,
+        "swaps": 0,
+        "t99_relative_pct": 0.0
+      },
+      "spread": {
+        "gates": [
+          0,
+          0
+        ],
+        "2Q": [
+          0,
+          0
+        ],
+        "depth": [
+          0,
+          0
+        ],
+        "duration_ns": [
+          0.0,
+          0.0
+        ],
+        "fidelity": [
+          0.0,
+          0.0
+        ],
+        "swaps": [
+          0,
+          0
+        ],
+        "t99_relative_pct": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "circuit": "XY_step_100_8",
+      "backend": "Washington",
+      "optimizer": "QUESO",
+      "seed": 0,
+      "compilation_level": 3,
+      "optimization_gate_set": "IBM New",
+      "logical_before": {
+        "gates": 784,
+        "2Q": 56,
+        "depth": 136
+      },
+      "logical_after": {
+        "gates": 680,
+        "2Q": 56,
+        "depth": 120
+      },
+      "native_before": {
+        "gates": 784,
+        "2Q": 56,
+        "depth": 136
+      },
+      "native_after": {
+        "gates": 680,
+        "2Q": 56,
+        "depth": 120
+      },
+      "compiled_before": {
+        "gates": 344,
+        "2Q": 90,
+        "depth": 97,
+        "duration_ns": 21255.11111111111,
+        "fidelity": 0.11049277134808498,
+        "swaps": 12
+      },
+      "compiled_after": {
+        "gates": 344,
+        "2Q": 90,
+        "depth": 97,
+        "duration_ns": 21255.11111111111,
+        "fidelity": 0.11049277134808498,
+        "swaps": 12
+      },
+      "sites": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        14,
+        18,
+        19
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "gains": {
+        "gates": 0,
+        "2Q": 0,
+        "depth": 0,
+        "duration_ns": 0.0,
+        "fidelity": 0.0,
+        "swaps": 0,
+        "t99_relative_pct": 0.0
+      },
+      "spread": {
+        "gates": [
+          0,
+          0
+        ],
+        "2Q": [
+          0,
+          0
+        ],
+        "depth": [
+          0,
+          0
+        ],
+        "duration_ns": [
+          0.0,
+          0.0
+        ],
+        "fidelity": [
+          0.0,
+          0.0
+        ],
+        "swaps": [
+          0,
+          0
+        ],
+        "t99_relative_pct": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "circuit": "heisenberg_step_5_4",
+      "backend": "Washington",
+      "optimizer": "QUESO",
+      "seed": 0,
+      "compilation_level": 3,
+      "optimization_gate_set": "IBM New",
+      "logical_before": {
+        "gates": 617,
+        "2Q": 90,
+        "depth": 304
+      },
+      "logical_after": {
+        "gates": 476,
+        "2Q": 60,
+        "depth": 220
+      },
+      "native_before": {
+        "gates": 617,
+        "2Q": 90,
+        "depth": 304
+      },
+      "native_after": {
+        "gates": 476,
+        "2Q": 60,
+        "depth": 220
+      },
+      "compiled_before": {
+        "gates": 303,
+        "2Q": 79,
+        "depth": 152,
+        "duration_ns": 38968.88888888884,
+        "fidelity": 0.44363324314133407,
+        "swaps": 7
+      },
+      "compiled_after": {
+        "gates": 307,
+        "2Q": 79,
+        "depth": 152,
+        "duration_ns": 39075.555555555504,
+        "fidelity": 0.44302880361397323,
+        "swaps": 7
+      },
+      "sites": [
+        0,
+        1,
+        2,
+        14
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "gains": {
+        "gates": -4,
+        "2Q": 0,
+        "depth": 0,
+        "duration_ns": -106.66666666666424,
+        "fidelity": -0.060443952736083384,
+        "swaps": 0,
+        "t99_relative_pct": 0.2737226277372204
+      },
+      "spread": {
+        "gates": [
+          -4,
+          0
+        ],
+        "2Q": [
+          0,
+          0
+        ],
+        "depth": [
+          0,
+          0
+        ],
+        "duration_ns": [
+          -106.66666666666424,
+          0.0
+        ],
+        "fidelity": [
+          -0.060443952736083384,
+          0.0
+        ],
+        "swaps": [
+          0,
+          0
+        ],
+        "t99_relative_pct": [
+          0.0,
+          0.2737226277372204
+        ]
+      }
+    },
+    {
+      "circuit": "heisenberg_step_20_4",
+      "backend": "Washington",
+      "optimizer": "QUESO",
+      "seed": 0,
+      "compilation_level": 3,
+      "optimization_gate_set": "IBM New",
+      "logical_before": {
+        "gates": 2462,
+        "2Q": 360,
+        "depth": 1204
+      },
+      "logical_after": {
+        "gates": 2402,
+        "2Q": 360,
+        "depth": 1183
+      },
+      "native_before": {
+        "gates": 2462,
+        "2Q": 360,
+        "depth": 1204
+      },
+      "native_after": {
+        "gates": 2402,
+        "2Q": 360,
+        "depth": 1183
+      },
+      "compiled_before": {
+        "gates": 1053,
+        "2Q": 259,
+        "depth": 467,
+        "duration_ns": 120248.88888888896,
+        "fidelity": 0.06980700940006605,
+        "swaps": 7
+      },
+      "compiled_after": {
+        "gates": 1053,
+        "2Q": 259,
+        "depth": 467,
+        "duration_ns": 120248.88888888896,
+        "fidelity": 0.06980700940006605,
+        "swaps": 7
+      },
+      "sites": [
+        0,
+        1,
+        2,
+        14
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "gains": {
+        "gates": 0,
+        "2Q": 0,
+        "depth": 0,
+        "duration_ns": 0.0,
+        "fidelity": 0.0,
+        "swaps": 0,
+        "t99_relative_pct": 0.0
+      },
+      "spread": {
+        "gates": [
+          0,
+          0
+        ],
+        "2Q": [
+          0,
+          0
+        ],
+        "depth": [
+          0,
+          0
+        ],
+        "duration_ns": [
+          0.0,
+          0.0
+        ],
+        "fidelity": [
+          0.0,
+          0.0
+        ],
+        "swaps": [
+          0,
+          0
+        ],
+        "t99_relative_pct": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "circuit": "heisenberg_step_50_4",
+      "backend": "Washington",
+      "optimizer": "QUESO",
+      "seed": 0,
+      "compilation_level": 3,
+      "optimization_gate_set": "IBM New",
+      "logical_before": {
+        "gates": 6152,
+        "2Q": 900,
+        "depth": 3004
+      },
+      "logical_after": {
+        "gates": 6002,
+        "2Q": 900,
+        "depth": 2953
+      },
+      "native_before": {
+        "gates": 6152,
+        "2Q": 900,
+        "depth": 3004
+      },
+      "native_after": {
+        "gates": 6002,
+        "2Q": 900,
+        "depth": 2953
+      },
+      "compiled_before": {
+        "gates": 2553,
+        "2Q": 619,
+        "depth": 1097,
+        "duration_ns": 282808.8888888916,
+        "fidelity": 0.001728418612330969,
+        "swaps": 7
+      },
+      "compiled_after": {
+        "gates": 2553,
+        "2Q": 619,
+        "depth": 1097,
+        "duration_ns": 282808.8888888916,
+        "fidelity": 0.001728418612330969,
+        "swaps": 7
+      },
+      "sites": [
+        0,
+        1,
+        2,
+        14
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "gains": {
+        "gates": 0,
+        "2Q": 0,
+        "depth": 0,
+        "duration_ns": 0.0,
+        "fidelity": 0.0,
+        "swaps": 0,
+        "t99_relative_pct": 0.0
+      },
+      "spread": {
+        "gates": [
+          0,
+          0
+        ],
+        "2Q": [
+          0,
+          0
+        ],
+        "depth": [
+          0,
+          0
+        ],
+        "duration_ns": [
+          0.0,
+          0.0
+        ],
+        "fidelity": [
+          0.0,
+          0.0
+        ],
+        "swaps": [
+          0,
+          0
+        ],
+        "t99_relative_pct": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "circuit": "TFIM_step_10_4",
+      "backend": "Washington",
+      "optimizer": "QUESO",
+      "seed": 0,
+      "compilation_level": 3,
+      "optimization_gate_set": "IBM New",
+      "logical_before": {
+        "gates": 192,
+        "2Q": 12,
+        "depth": 76
+      },
+      "logical_after": {
+        "gates": 148,
+        "2Q": 12,
+        "depth": 60
+      },
+      "native_before": {
+        "gates": 192,
+        "2Q": 12,
+        "depth": 76
+      },
+      "native_after": {
+        "gates": 148,
+        "2Q": 12,
+        "depth": 60
+      },
+      "compiled_before": {
+        "gates": 106,
+        "2Q": 24,
+        "depth": 60,
+        "duration_ns": 11456.000000000002,
+        "fidelity": 0.7862624938035514,
+        "swaps": 4
+      },
+      "compiled_after": {
+        "gates": 104,
+        "2Q": 24,
+        "depth": 59,
+        "duration_ns": 11456.000000000002,
+        "fidelity": 0.7862624938035514,
+        "swaps": 4
+      },
+      "sites": [
+        0,
+        1,
+        2,
+        14
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "gains": {
+        "gates": 2,
+        "2Q": 0,
+        "depth": 1,
+        "duration_ns": 0.0,
+        "fidelity": 0.0,
+        "swaps": 0,
+        "t99_relative_pct": 0.0
+      },
+      "spread": {
+        "gates": [
+          2,
+          2
+        ],
+        "2Q": [
+          0,
+          0
+        ],
+        "depth": [
+          1,
+          1
+        ],
+        "duration_ns": [
+          0.0,
+          0.0
+        ],
+        "fidelity": [
+          0.0,
+          0.0
+        ],
+        "swaps": [
+          0,
+          0
+        ],
+        "t99_relative_pct": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "circuit": "qft_16",
+      "backend": "Sherbrooke",
+      "optimizer": "QUESO",
+      "seed": 0,
+      "compilation_level": 3,
+      "optimization_gate_set": "IBM New",
+      "logical_before": {
+        "gates": 576,
+        "2Q": 240,
+        "depth": 111
+      },
+      "logical_after": {
+        "gates": 515,
+        "2Q": 210,
+        "depth": 103
+      },
+      "native_before": {
+        "gates": 2256,
+        "2Q": 240,
+        "depth": 326
+      },
+      "native_after": {
+        "gates": 1985,
+        "2Q": 210,
+        "depth": 303
+      },
+      "compiled_before": {
+        "gates": 0,
+        "2Q": 0,
+        "depth": 0,
+        "duration_ns": 0.0,
+        "fidelity": 1.0,
+        "swaps": 0
+      },
+      "compiled_after": {
+        "gates": 0,
+        "2Q": 0,
+        "depth": 0,
+        "duration_ns": 0.0,
+        "fidelity": 1.0,
+        "swaps": 0
+      },
+      "sites": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        14,
+        15,
+        18,
+        19,
+        20,
+        21,
+        22,
+        33,
+        39
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "gains": {
+        "gates": 0,
+        "2Q": 0,
+        "depth": 0,
+        "duration_ns": 0.0,
+        "fidelity": 0.0,
+        "swaps": 0
+      },
+      "spread": {
+        "gates": [
+          0,
+          0
+        ],
+        "2Q": [
+          0,
+          0
+        ],
+        "depth": [
+          0,
+          0
+        ],
+        "duration_ns": [
+          0.0,
+          0.0
+        ],
+        "fidelity": [
+          0.0,
+          0.0
+        ],
+        "swaps": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "circuit": "qaoa_n14_p4",
+      "backend": "Sherbrooke",
+      "optimizer": "QUESO",
+      "seed": 0,
+      "compilation_level": 3,
+      "optimization_gate_set": "IBM New",
+      "logical_before": {
+        "gates": 1022,
+        "2Q": 168,
+        "depth": 127
+      },
+      "logical_after": {
+        "gates": 574,
+        "2Q": 168,
+        "depth": 95
+      },
+      "native_before": {
+        "gates": 2198,
+        "2Q": 168,
+        "depth": 318
+      },
+      "native_after": {
+        "gates": 1750,
+        "2Q": 168,
+        "depth": 286
+      },
+      "compiled_before": {
+        "gates": 3605,
+        "2Q": 554,
+        "depth": 976,
+        "duration_ns": 138019.55555555553,
+        "fidelity": 0.0,
+        "swaps": 136
+      },
+      "compiled_after": {
+        "gates": 3605,
+        "2Q": 554,
+        "depth": 976,
+        "duration_ns": 138019.55555555553,
+        "fidelity": 0.0,
+        "swaps": 136
+      },
+      "sites": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        14,
+        15,
+        18,
+        19,
+        20,
+        21,
+        33
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "gains": {
+        "gates": 0,
+        "2Q": 0,
+        "depth": 0,
+        "duration_ns": 0.0,
+        "fidelity": 0.0,
+        "swaps": 0
+      },
+      "spread": {
+        "gates": [
+          0,
+          0
+        ],
+        "2Q": [
+          0,
+          0
+        ],
+        "depth": [
+          0,
+          0
+        ],
+        "duration_ns": [
+          0.0,
+          0.0
+        ],
+        "fidelity": [
+          0.0,
+          0.0
+        ],
+        "swaps": [
+          0,
+          0
+        ]
+      }
     }
   ],
   "exclusions": [],
@@ -225087,6 +227152,43 @@
       ],
       "levels": [
         3
+      ]
+    },
+    {
+      "backend": "Washington",
+      "gate_set": "IBM New",
+      "optimizer": "QUESO",
+      "compilation_level": 3,
+      "circuits": [
+        "qft_5",
+        "qe_qft_4",
+        "qft_16",
+        "qaoa_5",
+        "qaoa_n14_p4",
+        "vqe_uccsd_n4",
+        "qgan_nativegates_ibm_tket_8",
+        "adder_4",
+        "muliply_5",
+        "mod5_4",
+        "barenco_tof_4",
+        "hlf_5",
+        "hwb6",
+        "XY_step_100_4",
+        "XY_step_100_8",
+        "heisenberg_step_5_4",
+        "heisenberg_step_20_4",
+        "heisenberg_step_50_4",
+        "TFIM_step_10_4"
+      ]
+    },
+    {
+      "backend": "Sherbrooke",
+      "gate_set": "IBM New",
+      "optimizer": "QUESO",
+      "compilation_level": 3,
+      "circuits": [
+        "qft_16",
+        "qaoa_n14_p4"
       ]
     }
   ]

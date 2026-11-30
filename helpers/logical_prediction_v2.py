@@ -239,7 +239,8 @@ def run_expanded_benchmark(circuits, backends, routing_seeds, *, suite, voqc_hom
         selected_optimizers = optimizers or ("Qiskit",)
         optimized, exclusions = optimize_suite(
             inputs, voqc_home=voqc_home, output=output, quartz_optimize=quartz_optimize,
-            basis=IBM_NEW_BASIS, optimizers=selected_optimizers)
+            basis=IBM_NEW_BASIS, optimizers=selected_optimizers,
+            queso_optimize=queso_optimize)
     else:
         optimized, exclusions = ({}, []) if rigetti_only else optimize_suite(
             inputs, voqc_home=voqc_home, output=output, quartz_optimize=quartz_optimize,

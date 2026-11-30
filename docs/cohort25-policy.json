@@ -375,5 +375,20 @@
       4
     ],
     "status": "passed seeded statevector equivalence and produced Level 3 summaries"
+  },
+  "level3_missing_point_retries": {
+    "gate_set": "IBM New",
+    "level": 3,
+    "completed_points": 23,
+    "seed_runs": 115,
+    "optimizers": [
+      "QUESO",
+      "Qiskit"
+    ],
+    "outputs": [
+      "outputs/logical_prediction/cohort20_missing_points/IBM_New/Qiskit/qaoa_n14_p4",
+      "outputs/logical_prediction/cohort20_missing_points/IBM_New/QUESO/Washington",
+      "outputs/logical_prediction/cohort20_missing_points/IBM_New/QUESO/Sherbrooke"
+    ]
   }
 }
