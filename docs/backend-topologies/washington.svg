@@ -1,0 +1,403 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 792 688" role="img" aria-labelledby="title desc">
+<title id="title">Washington physical-qubit connectivity</title>
+<desc id="desc">Schematic positions for 127 physical qubits and 142 CX couplings. Links are undirected; gate direction is omitted.</desc>
+<rect width="100%" height="100%" rx="14" fill="#f8fafc"/>
+<g stroke="#94a3b8" stroke-width="2" stroke-linecap="round" opacity=".85">
+<line x1="455.0" y1="627.2" x2="438.0" y2="658.0"/>
+<line x1="455.0" y1="627.2" x2="505.6" y2="642.9"/>
+<line x1="438.0" y1="658.0" x2="426.9" y2="619.3"/>
+<line x1="426.9" y1="619.3" x2="428.1" y2="563.4"/>
+<line x1="428.1" y1="563.4" x2="448.9" y2="494.1"/>
+<line x1="448.9" y1="494.1" x2="396.7" y2="474.6"/>
+<line x1="448.9" y1="494.1" x2="504.2" y2="442.5"/>
+<line x1="396.7" y1="474.6" x2="351.7" y2="460.9"/>
+<line x1="351.7" y1="460.9" x2="352.0" y2="503.8"/>
+<line x1="352.0" y1="503.8" x2="382.3" y2="527.8"/>
+<line x1="382.3" y1="527.8" x2="422.0" y2="507.5"/>
+<line x1="109.3" y1="488.1" x2="97.8" y2="472.7"/>
+<line x1="97.8" y1="472.7" x2="139.1" y2="454.9"/>
+<line x1="139.1" y1="454.9" x2="138.6" y2="490.1"/>
+<line x1="138.6" y1="490.1" x2="105.9" y2="524.2"/>
+<line x1="138.6" y1="490.1" x2="187.1" y2="458.9"/>
+<line x1="505.6" y1="642.9" x2="545.9" y2="612.8"/>
+<line x1="504.2" y1="442.5" x2="567.5" y2="450.7"/>
+<line x1="422.0" y1="507.5" x2="456.2" y2="461.9"/>
+<line x1="187.1" y1="458.9" x2="245.6" y2="417.0"/>
+<line x1="545.9" y1="612.8" x2="561.2" y2="552.7"/>
+<line x1="561.2" y1="552.7" x2="596.4" y2="539.7"/>
+<line x1="596.4" y1="539.7" x2="599.5" y2="490.7"/>
+<line x1="596.4" y1="539.7" x2="572.3" y2="559.4"/>
+<line x1="599.5" y1="490.7" x2="567.5" y2="450.7"/>
+<line x1="567.5" y1="450.7" x2="598.8" y2="447.0"/>
+<line x1="598.8" y1="447.0" x2="572.1" y2="416.0"/>
+<line x1="572.1" y1="416.0" x2="522.2" y2="448.6"/>
+<line x1="572.1" y1="416.0" x2="578.1" y2="353.5"/>
+<line x1="522.2" y1="448.6" x2="456.2" y2="461.9"/>
+<line x1="456.2" y1="461.9" x2="413.1" y2="416.8"/>
+<line x1="413.1" y1="416.8" x2="375.7" y2="360.6"/>
+<line x1="375.7" y1="360.6" x2="308.4" y2="395.1"/>
+<line x1="375.7" y1="360.6" x2="408.9" y2="278.1"/>
+<line x1="308.4" y1="395.1" x2="245.6" y2="417.0"/>
+<line x1="245.6" y1="417.0" x2="273.6" y2="367.9"/>
+<line x1="273.6" y1="367.9" x2="308.9" y2="313.7"/>
+<line x1="308.9" y1="313.7" x2="352.7" y2="258.8"/>
+<line x1="572.3" y1="559.4" x2="526.4" y2="529.4"/>
+<line x1="578.1" y1="353.5" x2="561.8" y2="289.4"/>
+<line x1="408.9" y1="278.1" x2="441.5" y2="195.7"/>
+<line x1="352.7" y1="258.8" x2="388.4" y2="201.6"/>
+<line x1="433.2" y1="563.4" x2="485.9" y2="565.0"/>
+<line x1="433.2" y1="563.4" x2="364.8" y2="551.5"/>
+<line x1="485.9" y1="565.0" x2="526.4" y2="529.4"/>
+<line x1="526.4" y1="529.4" x2="509.6" y2="459.2"/>
+<line x1="509.6" y1="459.2" x2="484.7" y2="382.4"/>
+<line x1="484.7" y1="382.4" x2="530.3" y2="339.2"/>
+<line x1="484.7" y1="382.4" x2="417.8" y2="336.6"/>
+<line x1="530.3" y1="339.2" x2="561.8" y2="289.4"/>
+<line x1="561.8" y1="289.4" x2="555.8" y2="204.5"/>
+<line x1="555.8" y1="204.5" x2="531.3" y2="132.1"/>
+<line x1="531.3" y1="132.1" x2="490.6" y2="151.5"/>
+<line x1="531.3" y1="132.1" x2="503.9" y2="70.3"/>
+<line x1="490.6" y1="151.5" x2="441.5" y2="195.7"/>
+<line x1="441.5" y1="195.7" x2="425.5" y2="133.3"/>
+<line x1="425.5" y1="133.3" x2="391.8" y2="86.6"/>
+<line x1="391.8" y1="86.6" x2="400.2" y2="139.0"/>
+<line x1="391.8" y1="86.6" x2="348.3" y2="34.1"/>
+<line x1="400.2" y1="139.0" x2="388.4" y2="201.6"/>
+<line x1="364.8" y1="551.5" x2="310.8" y2="507.0"/>
+<line x1="417.8" y1="336.6" x2="349.7" y2="292.8"/>
+<line x1="503.9" y1="70.3" x2="450.6" y2="44.0"/>
+<line x1="348.3" y1="34.1" x2="295.7" y2="30.0"/>
+<line x1="310.8" y1="507.0" x2="265.4" y2="451.1"/>
+<line x1="265.4" y1="451.1" x2="238.6" y2="379.5"/>
+<line x1="238.6" y1="379.5" x2="288.2" y2="337.0"/>
+<line x1="238.6" y1="379.5" x2="189.1" y2="330.0"/>
+<line x1="288.2" y1="337.0" x2="349.7" y2="292.8"/>
+<line x1="349.7" y1="292.8" x2="348.4" y2="208.2"/>
+<line x1="348.4" y1="208.2" x2="358.6" y2="124.4"/>
+<line x1="358.6" y1="124.4" x2="399.7" y2="66.1"/>
+<line x1="358.6" y1="124.4" x2="333.6" y2="113.8"/>
+<line x1="399.7" y1="66.1" x2="450.6" y2="44.0"/>
+<line x1="450.6" y1="44.0" x2="413.4" y2="46.6"/>
+<line x1="413.4" y1="46.6" x2="379.4" y2="87.0"/>
+<line x1="379.4" y1="87.0" x2="334.7" y2="48.1"/>
+<line x1="379.4" y1="87.0" x2="397.9" y2="158.1"/>
+<line x1="334.7" y1="48.1" x2="295.7" y2="30.0"/>
+<line x1="295.7" y1="30.0" x2="244.6" y2="62.8"/>
+<line x1="244.6" y1="62.8" x2="229.9" y2="126.5"/>
+<line x1="229.9" y1="126.5" x2="248.7" y2="199.4"/>
+<line x1="189.1" y1="330.0" x2="165.1" y2="269.0"/>
+<line x1="333.6" y1="113.8" x2="345.9" y2="144.9"/>
+<line x1="397.9" y1="158.1" x2="419.8" y2="229.3"/>
+<line x1="248.7" y1="199.4" x2="287.4" y2="267.9"/>
+<line x1="95.0" y1="252.0" x2="125.2" y2="281.8"/>
+<line x1="95.0" y1="252.0" x2="122.2" y2="219.5"/>
+<line x1="125.2" y1="281.8" x2="165.1" y2="269.0"/>
+<line x1="165.1" y1="269.0" x2="192.2" y2="202.6"/>
+<line x1="192.2" y1="202.6" x2="241.1" y2="142.0"/>
+<line x1="241.1" y1="142.0" x2="287.6" y2="134.6"/>
+<line x1="241.1" y1="142.0" x2="285.3" y2="88.9"/>
+<line x1="287.6" y1="134.6" x2="345.9" y2="144.9"/>
+<line x1="345.9" y1="144.9" x2="413.7" y2="171.8"/>
+<line x1="413.7" y1="171.8" x2="476.7" y2="204.0"/>
+<line x1="476.7" y1="204.0" x2="457.3" y2="243.3"/>
+<line x1="476.7" y1="204.0" x2="540.9" y2="216.8"/>
+<line x1="457.3" y1="243.3" x2="419.8" y2="229.3"/>
+<line x1="419.8" y1="229.3" x2="421.4" y2="294.5"/>
+<line x1="421.4" y1="294.5" x2="430.5" y2="346.0"/>
+<line x1="430.5" y1="346.0" x2="348.9" y2="322.6"/>
+<line x1="430.5" y1="346.0" x2="516.6" y2="373.4"/>
+<line x1="348.9" y1="322.6" x2="287.4" y2="267.9"/>
+<line x1="122.2" y1="219.5" x2="165.4" y2="183.2"/>
+<line x1="285.3" y1="88.9" x2="348.6" y2="62.4"/>
+<line x1="540.9" y1="216.8" x2="597.2" y2="218.2"/>
+<line x1="516.6" y1="373.4" x2="607.2" y2="371.9"/>
+<line x1="165.4" y1="183.2" x2="218.6" y2="144.3"/>
+<line x1="218.6" y1="144.3" x2="266.1" y2="94.1"/>
+<line x1="266.1" y1="94.1" x2="295.4" y2="54.0"/>
+<line x1="266.1" y1="94.1" x2="316.7" y2="85.9"/>
+<line x1="295.4" y1="54.0" x2="348.6" y2="62.4"/>
+<line x1="348.6" y1="62.4" x2="434.7" y2="72.7"/>
+<line x1="434.7" y1="72.7" x2="511.7" y2="108.9"/>
+<line x1="511.7" y1="108.9" x2="568.5" y2="165.0"/>
+<line x1="511.7" y1="108.9" x2="501.1" y2="106.8"/>
+<line x1="568.5" y1="165.0" x2="597.2" y2="218.2"/>
+<line x1="597.2" y1="218.2" x2="648.5" y2="263.1"/>
+<line x1="648.5" y1="263.1" x2="679.1" y2="309.6"/>
+<line x1="679.1" y1="309.6" x2="656.7" y2="364.7"/>
+<line x1="679.1" y1="309.6" x2="701.9" y2="268.8"/>
+<line x1="656.7" y1="364.7" x2="607.2" y2="371.9"/>
+<line x1="607.2" y1="371.9" x2="671.6" y2="356.6"/>
+<line x1="671.6" y1="356.6" x2="708.0" y2="322.6"/>
+<line x1="708.0" y1="322.6" x2="710.3" y2="271.5"/>
+<line x1="501.1" y1="106.8" x2="466.7" y2="109.2"/>
+<line x1="701.9" y1="268.8" x2="687.7" y2="206.7"/>
+<line x1="710.3" y1="271.5" x2="679.2" y2="237.4"/>
+<line x1="81.7" y1="159.8" x2="128.8" y2="145.1"/>
+<line x1="128.8" y1="145.1" x2="196.6" y2="145.7"/>
+<line x1="196.6" y1="145.7" x2="280.7" y2="156.1"/>
+<line x1="280.7" y1="156.1" x2="373.0" y2="131.8"/>
+<line x1="373.0" y1="131.8" x2="466.7" y2="109.2"/>
+<line x1="466.7" y1="109.2" x2="549.8" y2="94.4"/>
+<line x1="549.8" y1="94.4" x2="620.9" y2="105.3"/>
+<line x1="620.9" y1="105.3" x2="671.5" y2="144.7"/>
+<line x1="671.5" y1="144.7" x2="687.7" y2="206.7"/>
+<line x1="687.7" y1="206.7" x2="651.3" y2="195.4"/>
+<line x1="651.3" y1="195.4" x2="603.5" y2="197.6"/>
+<line x1="603.5" y1="197.6" x2="620.4" y2="219.4"/>
+<line x1="620.4" y1="219.4" x2="679.2" y2="237.4"/>
+</g><g font-family="system-ui,-apple-system,Segoe UI,sans-serif" text-anchor="middle" dominant-baseline="central">
+<circle cx="455.0" cy="627.2" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 0</title></circle>
+<text x="455.0" y="627.2" fill="white" font-size="6.5" font-weight="650">0</text>
+<circle cx="438.0" cy="658.0" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 1</title></circle>
+<text x="438.0" y="658.0" fill="white" font-size="6.5" font-weight="650">1</text>
+<circle cx="426.9" cy="619.3" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 2</title></circle>
+<text x="426.9" y="619.3" fill="white" font-size="6.5" font-weight="650">2</text>
+<circle cx="428.1" cy="563.4" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 3</title></circle>
+<text x="428.1" y="563.4" fill="white" font-size="6.5" font-weight="650">3</text>
+<circle cx="448.9" cy="494.1" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 4</title></circle>
+<text x="448.9" y="494.1" fill="white" font-size="6.5" font-weight="650">4</text>
+<circle cx="396.7" cy="474.6" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 5</title></circle>
+<text x="396.7" y="474.6" fill="white" font-size="6.5" font-weight="650">5</text>
+<circle cx="351.7" cy="460.9" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 6</title></circle>
+<text x="351.7" y="460.9" fill="white" font-size="6.5" font-weight="650">6</text>
+<circle cx="352.0" cy="503.8" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 7</title></circle>
+<text x="352.0" y="503.8" fill="white" font-size="6.5" font-weight="650">7</text>
+<circle cx="382.3" cy="527.8" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 8</title></circle>
+<text x="382.3" y="527.8" fill="white" font-size="6.5" font-weight="650">8</text>
+<circle cx="109.3" cy="488.1" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 9</title></circle>
+<text x="109.3" y="488.1" fill="white" font-size="6.5" font-weight="650">9</text>
+<circle cx="97.8" cy="472.7" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 10</title></circle>
+<text x="97.8" y="472.7" fill="white" font-size="6.5" font-weight="650">10</text>
+<circle cx="139.1" cy="454.9" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 11</title></circle>
+<text x="139.1" y="454.9" fill="white" font-size="6.5" font-weight="650">11</text>
+<circle cx="138.6" cy="490.1" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 12</title></circle>
+<text x="138.6" y="490.1" fill="white" font-size="6.5" font-weight="650">12</text>
+<circle cx="105.9" cy="524.2" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 13</title></circle>
+<text x="105.9" y="524.2" fill="white" font-size="6.5" font-weight="650">13</text>
+<circle cx="505.6" cy="642.9" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 14</title></circle>
+<text x="505.6" y="642.9" fill="white" font-size="6.5" font-weight="650">14</text>
+<circle cx="504.2" cy="442.5" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 15</title></circle>
+<text x="504.2" y="442.5" fill="white" font-size="6.5" font-weight="650">15</text>
+<circle cx="422.0" cy="507.5" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 16</title></circle>
+<text x="422.0" y="507.5" fill="white" font-size="6.5" font-weight="650">16</text>
+<circle cx="187.1" cy="458.9" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 17</title></circle>
+<text x="187.1" y="458.9" fill="white" font-size="6.5" font-weight="650">17</text>
+<circle cx="545.9" cy="612.8" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 18</title></circle>
+<text x="545.9" y="612.8" fill="white" font-size="6.5" font-weight="650">18</text>
+<circle cx="561.2" cy="552.7" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 19</title></circle>
+<text x="561.2" y="552.7" fill="white" font-size="6.5" font-weight="650">19</text>
+<circle cx="596.4" cy="539.7" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 20</title></circle>
+<text x="596.4" y="539.7" fill="white" font-size="6.5" font-weight="650">20</text>
+<circle cx="599.5" cy="490.7" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 21</title></circle>
+<text x="599.5" y="490.7" fill="white" font-size="6.5" font-weight="650">21</text>
+<circle cx="567.5" cy="450.7" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 22</title></circle>
+<text x="567.5" y="450.7" fill="white" font-size="6.5" font-weight="650">22</text>
+<circle cx="598.8" cy="447.0" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 23</title></circle>
+<text x="598.8" y="447.0" fill="white" font-size="6.5" font-weight="650">23</text>
+<circle cx="572.1" cy="416.0" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 24</title></circle>
+<text x="572.1" y="416.0" fill="white" font-size="6.5" font-weight="650">24</text>
+<circle cx="522.2" cy="448.6" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 25</title></circle>
+<text x="522.2" y="448.6" fill="white" font-size="6.5" font-weight="650">25</text>
+<circle cx="456.2" cy="461.9" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 26</title></circle>
+<text x="456.2" y="461.9" fill="white" font-size="6.5" font-weight="650">26</text>
+<circle cx="413.1" cy="416.8" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 27</title></circle>
+<text x="413.1" y="416.8" fill="white" font-size="6.5" font-weight="650">27</text>
+<circle cx="375.7" cy="360.6" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 28</title></circle>
+<text x="375.7" y="360.6" fill="white" font-size="6.5" font-weight="650">28</text>
+<circle cx="308.4" cy="395.1" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 29</title></circle>
+<text x="308.4" y="395.1" fill="white" font-size="6.5" font-weight="650">29</text>
+<circle cx="245.6" cy="417.0" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 30</title></circle>
+<text x="245.6" y="417.0" fill="white" font-size="6.5" font-weight="650">30</text>
+<circle cx="273.6" cy="367.9" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 31</title></circle>
+<text x="273.6" y="367.9" fill="white" font-size="6.5" font-weight="650">31</text>
+<circle cx="308.9" cy="313.7" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 32</title></circle>
+<text x="308.9" y="313.7" fill="white" font-size="6.5" font-weight="650">32</text>
+<circle cx="572.3" cy="559.4" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 33</title></circle>
+<text x="572.3" y="559.4" fill="white" font-size="6.5" font-weight="650">33</text>
+<circle cx="578.1" cy="353.5" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 34</title></circle>
+<text x="578.1" y="353.5" fill="white" font-size="6.5" font-weight="650">34</text>
+<circle cx="408.9" cy="278.1" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 35</title></circle>
+<text x="408.9" y="278.1" fill="white" font-size="6.5" font-weight="650">35</text>
+<circle cx="352.7" cy="258.8" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 36</title></circle>
+<text x="352.7" y="258.8" fill="white" font-size="6.5" font-weight="650">36</text>
+<circle cx="433.2" cy="563.4" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 37</title></circle>
+<text x="433.2" y="563.4" fill="white" font-size="6.5" font-weight="650">37</text>
+<circle cx="485.9" cy="565.0" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 38</title></circle>
+<text x="485.9" y="565.0" fill="white" font-size="6.5" font-weight="650">38</text>
+<circle cx="526.4" cy="529.4" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 39</title></circle>
+<text x="526.4" y="529.4" fill="white" font-size="6.5" font-weight="650">39</text>
+<circle cx="509.6" cy="459.2" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 40</title></circle>
+<text x="509.6" y="459.2" fill="white" font-size="6.5" font-weight="650">40</text>
+<circle cx="484.7" cy="382.4" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 41</title></circle>
+<text x="484.7" y="382.4" fill="white" font-size="6.5" font-weight="650">41</text>
+<circle cx="530.3" cy="339.2" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 42</title></circle>
+<text x="530.3" y="339.2" fill="white" font-size="6.5" font-weight="650">42</text>
+<circle cx="561.8" cy="289.4" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 43</title></circle>
+<text x="561.8" y="289.4" fill="white" font-size="6.5" font-weight="650">43</text>
+<circle cx="555.8" cy="204.5" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 44</title></circle>
+<text x="555.8" y="204.5" fill="white" font-size="6.5" font-weight="650">44</text>
+<circle cx="531.3" cy="132.1" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 45</title></circle>
+<text x="531.3" y="132.1" fill="white" font-size="6.5" font-weight="650">45</text>
+<circle cx="490.6" cy="151.5" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 46</title></circle>
+<text x="490.6" y="151.5" fill="white" font-size="6.5" font-weight="650">46</text>
+<circle cx="441.5" cy="195.7" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 47</title></circle>
+<text x="441.5" y="195.7" fill="white" font-size="6.5" font-weight="650">47</text>
+<circle cx="425.5" cy="133.3" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 48</title></circle>
+<text x="425.5" y="133.3" fill="white" font-size="6.5" font-weight="650">48</text>
+<circle cx="391.8" cy="86.6" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 49</title></circle>
+<text x="391.8" y="86.6" fill="white" font-size="6.5" font-weight="650">49</text>
+<circle cx="400.2" cy="139.0" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 50</title></circle>
+<text x="400.2" y="139.0" fill="white" font-size="6.5" font-weight="650">50</text>
+<circle cx="388.4" cy="201.6" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 51</title></circle>
+<text x="388.4" y="201.6" fill="white" font-size="6.5" font-weight="650">51</text>
+<circle cx="364.8" cy="551.5" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 52</title></circle>
+<text x="364.8" y="551.5" fill="white" font-size="6.5" font-weight="650">52</text>
+<circle cx="417.8" cy="336.6" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 53</title></circle>
+<text x="417.8" y="336.6" fill="white" font-size="6.5" font-weight="650">53</text>
+<circle cx="503.9" cy="70.3" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 54</title></circle>
+<text x="503.9" y="70.3" fill="white" font-size="6.5" font-weight="650">54</text>
+<circle cx="348.3" cy="34.1" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 55</title></circle>
+<text x="348.3" y="34.1" fill="white" font-size="6.5" font-weight="650">55</text>
+<circle cx="310.8" cy="507.0" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 56</title></circle>
+<text x="310.8" y="507.0" fill="white" font-size="6.5" font-weight="650">56</text>
+<circle cx="265.4" cy="451.1" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 57</title></circle>
+<text x="265.4" y="451.1" fill="white" font-size="6.5" font-weight="650">57</text>
+<circle cx="238.6" cy="379.5" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 58</title></circle>
+<text x="238.6" y="379.5" fill="white" font-size="6.5" font-weight="650">58</text>
+<circle cx="288.2" cy="337.0" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 59</title></circle>
+<text x="288.2" y="337.0" fill="white" font-size="6.5" font-weight="650">59</text>
+<circle cx="349.7" cy="292.8" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 60</title></circle>
+<text x="349.7" y="292.8" fill="white" font-size="6.5" font-weight="650">60</text>
+<circle cx="348.4" cy="208.2" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 61</title></circle>
+<text x="348.4" y="208.2" fill="white" font-size="6.5" font-weight="650">61</text>
+<circle cx="358.6" cy="124.4" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 62</title></circle>
+<text x="358.6" y="124.4" fill="white" font-size="6.5" font-weight="650">62</text>
+<circle cx="399.7" cy="66.1" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 63</title></circle>
+<text x="399.7" y="66.1" fill="white" font-size="6.5" font-weight="650">63</text>
+<circle cx="450.6" cy="44.0" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 64</title></circle>
+<text x="450.6" y="44.0" fill="white" font-size="6.5" font-weight="650">64</text>
+<circle cx="413.4" cy="46.6" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 65</title></circle>
+<text x="413.4" y="46.6" fill="white" font-size="6.5" font-weight="650">65</text>
+<circle cx="379.4" cy="87.0" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 66</title></circle>
+<text x="379.4" y="87.0" fill="white" font-size="6.5" font-weight="650">66</text>
+<circle cx="334.7" cy="48.1" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 67</title></circle>
+<text x="334.7" y="48.1" fill="white" font-size="6.5" font-weight="650">67</text>
+<circle cx="295.7" cy="30.0" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 68</title></circle>
+<text x="295.7" y="30.0" fill="white" font-size="6.5" font-weight="650">68</text>
+<circle cx="244.6" cy="62.8" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 69</title></circle>
+<text x="244.6" y="62.8" fill="white" font-size="6.5" font-weight="650">69</text>
+<circle cx="229.9" cy="126.5" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 70</title></circle>
+<text x="229.9" y="126.5" fill="white" font-size="6.5" font-weight="650">70</text>
+<circle cx="189.1" cy="330.0" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 71</title></circle>
+<text x="189.1" y="330.0" fill="white" font-size="6.5" font-weight="650">71</text>
+<circle cx="333.6" cy="113.8" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 72</title></circle>
+<text x="333.6" y="113.8" fill="white" font-size="6.5" font-weight="650">72</text>
+<circle cx="397.9" cy="158.1" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 73</title></circle>
+<text x="397.9" y="158.1" fill="white" font-size="6.5" font-weight="650">73</text>
+<circle cx="248.7" cy="199.4" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 74</title></circle>
+<text x="248.7" y="199.4" fill="white" font-size="6.5" font-weight="650">74</text>
+<circle cx="95.0" cy="252.0" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 75</title></circle>
+<text x="95.0" y="252.0" fill="white" font-size="6.5" font-weight="650">75</text>
+<circle cx="125.2" cy="281.8" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 76</title></circle>
+<text x="125.2" y="281.8" fill="white" font-size="6.5" font-weight="650">76</text>
+<circle cx="165.1" cy="269.0" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 77</title></circle>
+<text x="165.1" y="269.0" fill="white" font-size="6.5" font-weight="650">77</text>
+<circle cx="192.2" cy="202.6" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 78</title></circle>
+<text x="192.2" y="202.6" fill="white" font-size="6.5" font-weight="650">78</text>
+<circle cx="241.1" cy="142.0" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 79</title></circle>
+<text x="241.1" y="142.0" fill="white" font-size="6.5" font-weight="650">79</text>
+<circle cx="287.6" cy="134.6" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 80</title></circle>
+<text x="287.6" y="134.6" fill="white" font-size="6.5" font-weight="650">80</text>
+<circle cx="345.9" cy="144.9" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 81</title></circle>
+<text x="345.9" y="144.9" fill="white" font-size="6.5" font-weight="650">81</text>
+<circle cx="413.7" cy="171.8" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 82</title></circle>
+<text x="413.7" y="171.8" fill="white" font-size="6.5" font-weight="650">82</text>
+<circle cx="476.7" cy="204.0" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 83</title></circle>
+<text x="476.7" y="204.0" fill="white" font-size="6.5" font-weight="650">83</text>
+<circle cx="457.3" cy="243.3" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 84</title></circle>
+<text x="457.3" y="243.3" fill="white" font-size="6.5" font-weight="650">84</text>
+<circle cx="419.8" cy="229.3" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 85</title></circle>
+<text x="419.8" y="229.3" fill="white" font-size="6.5" font-weight="650">85</text>
+<circle cx="421.4" cy="294.5" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 86</title></circle>
+<text x="421.4" y="294.5" fill="white" font-size="6.5" font-weight="650">86</text>
+<circle cx="430.5" cy="346.0" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 87</title></circle>
+<text x="430.5" y="346.0" fill="white" font-size="6.5" font-weight="650">87</text>
+<circle cx="348.9" cy="322.6" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 88</title></circle>
+<text x="348.9" y="322.6" fill="white" font-size="6.5" font-weight="650">88</text>
+<circle cx="287.4" cy="267.9" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 89</title></circle>
+<text x="287.4" y="267.9" fill="white" font-size="6.5" font-weight="650">89</text>
+<circle cx="122.2" cy="219.5" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 90</title></circle>
+<text x="122.2" y="219.5" fill="white" font-size="6.5" font-weight="650">90</text>
+<circle cx="285.3" cy="88.9" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 91</title></circle>
+<text x="285.3" y="88.9" fill="white" font-size="6.5" font-weight="650">91</text>
+<circle cx="540.9" cy="216.8" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 92</title></circle>
+<text x="540.9" y="216.8" fill="white" font-size="6.5" font-weight="650">92</text>
+<circle cx="516.6" cy="373.4" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 93</title></circle>
+<text x="516.6" y="373.4" fill="white" font-size="6.5" font-weight="650">93</text>
+<circle cx="165.4" cy="183.2" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 94</title></circle>
+<text x="165.4" y="183.2" fill="white" font-size="6.5" font-weight="650">94</text>
+<circle cx="218.6" cy="144.3" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 95</title></circle>
+<text x="218.6" y="144.3" fill="white" font-size="6.5" font-weight="650">95</text>
+<circle cx="266.1" cy="94.1" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 96</title></circle>
+<text x="266.1" y="94.1" fill="white" font-size="6.5" font-weight="650">96</text>
+<circle cx="295.4" cy="54.0" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 97</title></circle>
+<text x="295.4" y="54.0" fill="white" font-size="6.5" font-weight="650">97</text>
+<circle cx="348.6" cy="62.4" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 98</title></circle>
+<text x="348.6" y="62.4" fill="white" font-size="6.5" font-weight="650">98</text>
+<circle cx="434.7" cy="72.7" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 99</title></circle>
+<text x="434.7" y="72.7" fill="white" font-size="6.5" font-weight="650">99</text>
+<circle cx="511.7" cy="108.9" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 100</title></circle>
+<text x="511.7" y="108.9" fill="white" font-size="6.5" font-weight="650">100</text>
+<circle cx="568.5" cy="165.0" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 101</title></circle>
+<text x="568.5" y="165.0" fill="white" font-size="6.5" font-weight="650">101</text>
+<circle cx="597.2" cy="218.2" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 102</title></circle>
+<text x="597.2" y="218.2" fill="white" font-size="6.5" font-weight="650">102</text>
+<circle cx="648.5" cy="263.1" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 103</title></circle>
+<text x="648.5" y="263.1" fill="white" font-size="6.5" font-weight="650">103</text>
+<circle cx="679.1" cy="309.6" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 104</title></circle>
+<text x="679.1" y="309.6" fill="white" font-size="6.5" font-weight="650">104</text>
+<circle cx="656.7" cy="364.7" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 105</title></circle>
+<text x="656.7" y="364.7" fill="white" font-size="6.5" font-weight="650">105</text>
+<circle cx="607.2" cy="371.9" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 106</title></circle>
+<text x="607.2" y="371.9" fill="white" font-size="6.5" font-weight="650">106</text>
+<circle cx="671.6" cy="356.6" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 107</title></circle>
+<text x="671.6" y="356.6" fill="white" font-size="6.5" font-weight="650">107</text>
+<circle cx="708.0" cy="322.6" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 108</title></circle>
+<text x="708.0" y="322.6" fill="white" font-size="6.5" font-weight="650">108</text>
+<circle cx="316.7" cy="85.9" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 109</title></circle>
+<text x="316.7" y="85.9" fill="white" font-size="6.5" font-weight="650">109</text>
+<circle cx="501.1" cy="106.8" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 110</title></circle>
+<text x="501.1" y="106.8" fill="white" font-size="6.5" font-weight="650">110</text>
+<circle cx="701.9" cy="268.8" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 111</title></circle>
+<text x="701.9" y="268.8" fill="white" font-size="6.5" font-weight="650">111</text>
+<circle cx="710.3" cy="271.5" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 112</title></circle>
+<text x="710.3" y="271.5" fill="white" font-size="6.5" font-weight="650">112</text>
+<circle cx="81.7" cy="159.8" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 113</title></circle>
+<text x="81.7" y="159.8" fill="white" font-size="6.5" font-weight="650">113</text>
+<circle cx="128.8" cy="145.1" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 114</title></circle>
+<text x="128.8" y="145.1" fill="white" font-size="6.5" font-weight="650">114</text>
+<circle cx="196.6" cy="145.7" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 115</title></circle>
+<text x="196.6" y="145.7" fill="white" font-size="6.5" font-weight="650">115</text>
+<circle cx="280.7" cy="156.1" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 116</title></circle>
+<text x="280.7" y="156.1" fill="white" font-size="6.5" font-weight="650">116</text>
+<circle cx="373.0" cy="131.8" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 117</title></circle>
+<text x="373.0" y="131.8" fill="white" font-size="6.5" font-weight="650">117</text>
+<circle cx="466.7" cy="109.2" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 118</title></circle>
+<text x="466.7" y="109.2" fill="white" font-size="6.5" font-weight="650">118</text>
+<circle cx="549.8" cy="94.4" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 119</title></circle>
+<text x="549.8" y="94.4" fill="white" font-size="6.5" font-weight="650">119</text>
+<circle cx="620.9" cy="105.3" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 120</title></circle>
+<text x="620.9" y="105.3" fill="white" font-size="6.5" font-weight="650">120</text>
+<circle cx="671.5" cy="144.7" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 121</title></circle>
+<text x="671.5" y="144.7" fill="white" font-size="6.5" font-weight="650">121</text>
+<circle cx="687.7" cy="206.7" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 122</title></circle>
+<text x="687.7" y="206.7" fill="white" font-size="6.5" font-weight="650">122</text>
+<circle cx="651.3" cy="195.4" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 123</title></circle>
+<text x="651.3" y="195.4" fill="white" font-size="6.5" font-weight="650">123</text>
+<circle cx="603.5" cy="197.6" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 124</title></circle>
+<text x="603.5" y="197.6" fill="white" font-size="6.5" font-weight="650">124</text>
+<circle cx="620.4" cy="219.4" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 125</title></circle>
+<text x="620.4" y="219.4" fill="white" font-size="6.5" font-weight="650">125</text>
+<circle cx="679.2" cy="237.4" r="9" fill="#2563eb" stroke="#1e3a8a" stroke-width="1"><title>Physical qubit 126</title></circle>
+<text x="679.2" y="237.4" fill="white" font-size="6.5" font-weight="650">126</text>
+</g></svg>
