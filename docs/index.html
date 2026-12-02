@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Do logical savings survive hardware compilation?</title>
 <style>
-:root { color-scheme: light dark; --line: color-mix(in srgb, CanvasText 20%, Canvas); }
+:root { color-scheme: light; --line: color-mix(in srgb, CanvasText 20%, Canvas); }
 body { font: 16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; margin: 0; background: Canvas; color: CanvasText; }
 main { max-width: 960px; margin: auto; padding: 32px clamp(16px,5vw,48px) 56px; }
 h1,h2 { line-height: 1.25; border-bottom: 1px solid var(--line); padding-bottom: .35em; }
@@ -29,6 +29,7 @@ th, td { padding: 6px 12px; border-bottom: 1px solid var(--line); text-align: le
 .translation-card svg { width: 100%; height: auto; display: block; background: #f8fafc; border-radius: 6px; }
 .translation-note { font-size: .92rem; color: color-mix(in srgb, CanvasText 78%, Canvas); }
 iframe { width: 100%; height: 660px; border: 1px solid var(--line); box-sizing: border-box; }
+iframe.canonical-chart { height: 840px; }
 @media (max-width: 700px) { .translation-grid { grid-template-columns: 1fr; } }
 @media (max-width: 620px) { main { padding-top: 20px; } iframe { height: 600px; } .backend-grid { grid-template-columns: 1fr; } .backend-card img { height: 190px; } }
 </style>
@@ -41,7 +42,7 @@ iframe { width: 100%; height: 660px; border: 1px solid var(--line); box-sizing: 
 
 <h2>Canonical 20-circuit cohort sweep</h2>
 <p>This view uses the 20 circuits with accepted IBM New logical outputs from Qiskit, QUESO, and TKET, across Manila, Lima, Washington, Sherbrooke, and Marrakesh. It compares only those three optimizers, with Nam RZ and IBM New, Levels 0–3, Routing Only where available, and five matched seeds. The standalone chart contains only this cohort and these optimizers.</p>
-<iframe src="canonical-cohort.html" title="Interactive chart for the canonical 20-circuit cohort sweep"></iframe>
+<iframe class="canonical-chart" src="canonical-cohort.html" title="Interactive chart for the canonical 20-circuit cohort sweep"></iframe>
 <p><a href="canonical-cohort.html">Open the canonical cohort chart</a> · <a href="cohort25-trials.csv" download>Download seed-level compilation results</a> · <a href="cohort25-routing-only.json" download>Download Routing Only results</a> · <a href="cohort25-policy.json">Run policy and exclusions</a></p>
 
 <section aria-labelledby="backend-layouts">

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="440" viewBox="0 0 1600 440" role="img" aria-labelledby="title desc">
+  <title id="title">qaoa_5 routing only and logical optimization followed by routing</title>
+  <desc id="desc">Qiskit IBM New circuits for Lima, five qubits. Baseline routing produces 186 gates; logical optimization followed by routing produces 124 gates.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1,1 L11,6 L1,11" fill="none" stroke="#475569" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .bg { fill: #ffffff; }
+      .frame { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; }
+      .meta { font: 16px Arial, Helvetica, sans-serif; fill: #64748b; }
+      .rowlabel { font: 700 21px Arial, Helvetica, sans-serif; fill: #111827; }
+      .stage { font: 17px Arial, Helvetica, sans-serif; fill: #334155; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.6; }
+      .count { font: 700 31px Arial, Helvetica, sans-serif; fill: #111827; }
+      .boxlabel { font: 16px Arial, Helvetica, sans-serif; fill: #334155; }
+      .details { font: 15px Arial, Helvetica, sans-serif; fill: #475569; }
+      .arrow { fill: none; stroke: #475569; stroke-width: 2.1; marker-end: url(#arrow); }
+      .divider { stroke: #e2e8f0; stroke-width: 1.5; }
+      .summary { font: 18px Arial, Helvetica, sans-serif; fill: #111827; }
+      .summaryStrong { font-weight: 700; }
+    </style>
+  </defs>
+  <rect class="bg" width="1600" height="440"/>
+  <rect class="frame" x="8" y="8" width="1584" height="424" rx="16"/>
+
+  <text class="meta" x="38" y="43">5 qubits · seeds 0–4</text>
+  <line class="divider" x1="38" y1="61" x2="1562" y2="61"/>
+
+  <text class="rowlabel" x="38" y="126">Baseline</text>
+  <rect class="box" x="205" y="88" width="230" height="82" rx="13"/>
+  <text class="count" x="320" y="124" text-anchor="middle">177</text>
+  <text class="boxlabel" x="320" y="150" text-anchor="middle">IBM New gates</text>
+  <line class="arrow" x1="456" y1="129" x2="650" y2="129"/>
+  <text class="stage" x="790" y="124" text-anchor="middle">Routing only</text>
+  <text class="stage" x="790" y="146" text-anchor="middle">(SABRE)</text>
+  <line class="arrow" x1="930" y1="129" x2="1190" y2="129"/>
+  <rect class="box" x="1220" y="78" width="330" height="102" rx="13"/>
+  <text class="count" x="1385" y="116" text-anchor="middle">186</text>
+  <text class="boxlabel" x="1385" y="141" text-anchor="middle">native gates</text>
+  <text class="details" x="1385" y="162" text-anchor="middle">51 CX · depth 133 · 3 SWAPs</text>
+
+  <line class="divider" x1="38" y1="207" x2="1562" y2="207"/>
+
+  <text class="rowlabel" x="38" y="300">Optimized</text>
+  <rect class="box" x="205" y="262" width="230" height="82" rx="13"/>
+  <text class="count" x="320" y="298" text-anchor="middle">177</text>
+  <text class="boxlabel" x="320" y="324" text-anchor="middle">IBM New gates</text>
+  <line class="arrow" x1="456" y1="303" x2="487" y2="303"/>
+  <text class="stage" x="575" y="298" text-anchor="middle">Qiskit logical</text>
+  <text class="stage" x="575" y="320" text-anchor="middle">optimization</text>
+  <line class="arrow" x1="662" y1="303" x2="680" y2="303"/>
+  <rect class="box" x="700" y="262" width="190" height="82" rx="13"/>
+  <text class="count" x="795" y="298" text-anchor="middle">115</text>
+  <text class="boxlabel" x="795" y="324" text-anchor="middle">IBM New gates</text>
+  <line class="arrow" x1="910" y1="303" x2="930" y2="303"/>
+  <text class="stage" x="1057" y="298" text-anchor="middle">Routing only</text>
+  <text class="stage" x="1057" y="320" text-anchor="middle">(SABRE)</text>
+  <line class="arrow" x1="1170" y1="303" x2="1190" y2="303"/>
+  <rect class="box" x="1220" y="252" width="330" height="102" rx="13"/>
+  <text class="count" x="1385" y="290" text-anchor="middle">124</text>
+  <text class="boxlabel" x="1385" y="315" text-anchor="middle">native gates</text>
+  <text class="details" x="1385" y="336" text-anchor="middle">51 CX · depth 87 · 3 SWAPs</text>
+
+  <line class="divider" x1="38" y1="376" x2="1562" y2="376"/>
+  <text class="summary" x="38" y="408"><tspan class="summaryStrong">62 fewer gates</tspan> after optimization · <tspan class="summaryStrong">62 fewer</tspan> after routing</text>
+</svg>

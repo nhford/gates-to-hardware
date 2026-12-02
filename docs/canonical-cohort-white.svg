@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="1010" viewBox="0 0 820 505" role="img" aria-label="Routing Only canonical cohort scatter plot on white background">
+<rect width="820" height="505" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#111111">
+<text x="16" y="22" font-size="15">106 points · 14 circuits · Spearman ρ 1.00</text>
+<text x="16" y="43" font-size="14">Gate counts in backend gate set (rz, sx, x, cx) · 0 reversals</text>
+<g transform="translate(0,59)">
+<line x1="140.964" y1="24" x2="140.964" y2="352" stroke="#333333" stroke-opacity="0.18" stroke-width="1"/>
+<text x="140.964" y="372" text-anchor="middle" font-size="11">0</text>
+<line x1="242.643" y1="24" x2="242.643" y2="352" stroke="#333333" stroke-opacity="0.18" stroke-width="1"/>
+<text x="242.643" y="372" text-anchor="middle" font-size="11">3</text>
+<line x1="316.840" y1="24" x2="316.840" y2="352" stroke="#333333" stroke-opacity="0.18" stroke-width="1"/>
+<text x="316.840" y="372" text-anchor="middle" font-size="11">10</text>
+<line x1="392.833" y1="24" x2="392.833" y2="352" stroke="#333333" stroke-opacity="0.18" stroke-width="1"/>
+<text x="392.833" y="372" text-anchor="middle" font-size="11">30</text>
+<line x1="479.464" y1="24" x2="479.464" y2="352" stroke="#333333" stroke-opacity="0.18" stroke-width="1"/>
+<text x="479.464" y="372" text-anchor="middle" font-size="11">100</text>
+<line x1="559.557" y1="24" x2="559.557" y2="352" stroke="#333333" stroke-opacity="0.18" stroke-width="1"/>
+<text x="559.557" y="372" text-anchor="middle" font-size="11">300</text>
+<line x1="647.693" y1="24" x2="647.693" y2="352" stroke="#333333" stroke-opacity="0.18" stroke-width="1"/>
+<text x="647.693" y="372" text-anchor="middle" font-size="11">1,000</text>
+<line x1="728.223" y1="24" x2="728.223" y2="352" stroke="#333333" stroke-opacity="0.18" stroke-width="1"/>
+<text x="728.223" y="372" text-anchor="middle" font-size="11">3,000</text>
+<line x1="104" y1="56.602" x2="794" y2="56.602" stroke="#333333" stroke-opacity="0.18" stroke-width="1"/>
+<text x="96" y="60.602" text-anchor="end" font-size="11">3,000</text>
+<line x1="104" y1="94.700" x2="794" y2="94.700" stroke="#333333" stroke-opacity="0.18" stroke-width="1"/>
+<text x="96" y="98.700" text-anchor="end" font-size="11">1,000</text>
+<line x1="104" y1="136.396" x2="794" y2="136.396" stroke="#333333" stroke-opacity="0.18" stroke-width="1"/>
+<text x="96" y="140.396" text-anchor="end" font-size="11">300</text>
+<line x1="104" y1="174.288" x2="794" y2="174.288" stroke="#333333" stroke-opacity="0.18" stroke-width="1"/>
+<text x="96" y="178.288" text-anchor="end" font-size="11">100</text>
+<line x1="104" y1="215.272" x2="794" y2="215.272" stroke="#333333" stroke-opacity="0.18" stroke-width="1"/>
+<text x="96" y="219.272" text-anchor="end" font-size="11">30</text>
+<line x1="104" y1="251.224" x2="794" y2="251.224" stroke="#333333" stroke-opacity="0.18" stroke-width="1"/>
+<text x="96" y="255.224" text-anchor="end" font-size="11">10</text>
+<line x1="104" y1="286.325" x2="794" y2="286.325" stroke="#333333" stroke-opacity="0.18" stroke-width="1"/>
+<text x="96" y="290.325" text-anchor="end" font-size="11">3</text>
+<line x1="104" y1="334.429" x2="794" y2="334.429" stroke="#333333" stroke-opacity="0.18" stroke-width="1"/>
+<text x="96" y="338.429" text-anchor="end" font-size="11">0</text>
+<line x1="140.964" y1="24" x2="140.964" y2="352" stroke="#555555" stroke-width="1"/>
+<line x1="104" y1="334.429" x2="794" y2="334.429" stroke="#555555" stroke-width="1"/>
+<text x="449" y="405" text-anchor="middle" font-size="12">Logical Total Gates Saved</text>
+<text transform="translate(20 188) rotate(-90)" text-anchor="middle" font-size="12">Compiled Total Gates Saved</text>
+<circle cx="483.008" cy="172.611" r="7" fill="#d1762b" fill-opacity="0.82"/>
+<circle cx="471.817" cy="177.905" r="7" fill="#d1762b" fill-opacity="0.82"/>
+<circle cx="464.179" cy="181.519" r="7" fill="#d1762b" fill-opacity="0.82"/>
+<circle cx="676.176" cy="79.640" r="5" fill="#d1762b" fill-opacity="0.82"/>
+<circle cx="676.176" cy="81.225" r="7" fill="#d1762b" fill-opacity="0.82"/>
+<circle cx="743.501" cy="47.644" r="5" fill="#d1762b" fill-opacity="0.82"/>
+<circle cx="743.501" cy="49.374" r="7" fill="#d1762b" fill-opacity="0.82"/>
+<circle cx="573.898" cy="127.946" r="5" fill="#d1762b" fill-opacity="0.82"/>
+<circle cx="573.898" cy="129.612" r="7" fill="#d1762b" fill-opacity="0.82"/>
+<circle cx="360.689" cy="230.479" r="7" fill="#d1762b" fill-opacity="0.82"/>
+<circle cx="272.382" cy="272.256" r="7" fill="#777777" fill-opacity="0.82"/>
+<circle cx="461.445" cy="182.812" r="7" fill="#d1762b" fill-opacity="0.82"/>
+<circle cx="444.846" cy="190.665" r="7" fill="#d1762b" fill-opacity="0.82"/>
+<circle cx="505.480" cy="161.265" r="7" fill="#d1762b" fill-opacity="0.82"/>
+<circle cx="486.389" cy="171.012" r="7" fill="#d1762b" fill-opacity="0.82"/>
+<circle cx="557.582" cy="137.331" r="7" fill="#d1762b" fill-opacity="0.82"/>
+<circle cx="191.804" cy="310.377" r="5" fill="#d1762b" fill-opacity="0.82"/>
+<circle cx="505.480" cy="161.980" r="5" fill="#d1762b" fill-opacity="0.82"/>
+<circle cx="473.412" cy="177.151" r="7" fill="#2a9d8f" fill-opacity="0.82"/>
+<circle cx="487.047" cy="170.700" r="7" fill="#2a9d8f" fill-opacity="0.82"/>
+<circle cx="470.187" cy="178.676" r="7" fill="#2a9d8f" fill-opacity="0.82"/>
+<circle cx="689.706" cy="73.501" r="5" fill="#2a9d8f" fill-opacity="0.82"/>
+<circle cx="689.706" cy="74.825" r="7" fill="#2a9d8f" fill-opacity="0.82"/>
+<circle cx="757.036" cy="41.571" r="5" fill="#2a9d8f" fill-opacity="0.82"/>
+<circle cx="757.036" cy="42.971" r="7" fill="#2a9d8f" fill-opacity="0.82"/>
+<circle cx="587.404" cy="121.831" r="5" fill="#2a9d8f" fill-opacity="0.82"/>
+<circle cx="587.404" cy="123.222" r="7" fill="#2a9d8f" fill-opacity="0.82"/>
+<circle cx="382.700" cy="220.066" r="7" fill="#2a9d8f" fill-opacity="0.82"/>
+<circle cx="472.619" cy="177.526" r="7" fill="#2a9d8f" fill-opacity="0.82"/>
+<circle cx="455.652" cy="185.553" r="7" fill="#2a9d8f" fill-opacity="0.82"/>
+<circle cx="403.801" cy="210.083" r="5" fill="#2a9d8f" fill-opacity="0.82"/>
+<circle cx="506.491" cy="161.501" r="7" fill="#2a9d8f" fill-opacity="0.82"/>
+<circle cx="498.540" cy="165.263" r="7" fill="#2a9d8f" fill-opacity="0.82"/>
+<circle cx="572.072" cy="130.476" r="7" fill="#2a9d8f" fill-opacity="0.82"/>
+<circle cx="420.167" cy="202.340" r="7" fill="#9b59b6" fill-opacity="0.82"/>
+<circle cx="364.268" cy="228.786" r="7" fill="#9b59b6" fill-opacity="0.82"/>
+<circle cx="334.528" cy="242.855" r="7" fill="#9b59b6" fill-opacity="0.82"/>
+<circle cx="442.480" cy="191.785" r="7" fill="#9b59b6" fill-opacity="0.82"/>
+<circle cx="508.961" cy="160.333" r="7" fill="#9b59b6" fill-opacity="0.82"/>
+<circle cx="504.454" cy="158.324" r="5" fill="#9b59b6" fill-opacity="0.82"/>
+<circle cx="504.454" cy="162.465" r="5" fill="#9b59b6" fill-opacity="0.82"/>
+<circle cx="293.483" cy="262.274" r="7" fill="#9b59b6" fill-opacity="0.82"/>
+<circle cx="293.483" cy="251.224" r="7" fill="#9b59b6" fill-opacity="0.82"/>
+<circle cx="259.010" cy="278.582" r="7" fill="#9b59b6" fill-opacity="0.82"/>
+<circle cx="385.368" cy="218.804" r="7" fill="#9b59b6" fill-opacity="0.82"/>
+<circle cx="348.769" cy="236.118" r="7" fill="#9b59b6" fill-opacity="0.82"/>
+<circle cx="502.358" cy="163.457" r="7" fill="#9b59b6" fill-opacity="0.82"/>
+</g>
+<circle cx="40" cy="493" r="5" fill="#d1762b"/><text x="50" y="497" font-size="12">Qiskit</text>
+<circle cx="126" cy="493" r="5" fill="#2a9d8f"/><text x="136" y="497" font-size="12">TKET</text>
+<circle cx="205" cy="493" r="5" fill="#9b59b6"/><text x="215" y="497" font-size="12">QUESO</text>
+</g></svg>
